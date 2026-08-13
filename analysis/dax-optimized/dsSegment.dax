@@ -1,0 +1,14 @@
+DEFINE 
+VAR __ReportDate = DATE(2026,8,12) 
+VAR __CalendarType = "Fiscal" 
+VAR __BaseItems = { "Actual", "WTD", "PTD", "QTD", "YTD" } 
+VAR __Base = 
+SUMMARIZECOLUMNS ( ROLLUPADDISSUBTOTAL ( 'Company'[Retail segment], "IsSegmentTotal" ), 'Time intelligence'[Time intelligence], TREATAS ( { __ReportDate }, 'Date'[Date] ), TREATAS ( { __CalendarType }, 'Calendar type'[Calendar type] ), TREATAS ( { FALSE () }, 'Store'[Is warehouse] ), FILTER ( VALUES ( 'Product'[Department] ), 'Product'[Department] <> "8 Service Items" ), "Sales_value", [Sales], "Gross_margin_value", [Gross margin], "Gross_margin_pct_value", IF ( SELECTEDVALUE ( 'Time intelligence'[Time intelligence] ) IN __BaseItems, [Gross margin %], BLANK () ) ) 
+VAR __Comp = 
+SUMMARIZECOLUMNS ( ROLLUPADDISSUBTOTAL ( 'Company'[Retail segment], "IsSegmentTotal" ), 'Time intelligence'[Time intelligence], TREATAS ( { __ReportDate }, 'Date'[Date] ), TREATAS ( { __CalendarType }, 'Calendar type'[Calendar type] ), TREATAS ( { FALSE () }, 'Store'[Is warehouse] ), TREATAS ( { "Same-store" }, 'Same-store basis'[Same-store basis] ), FILTER ( VALUES ( 'Product'[Department] ), 'Product'[Department] <> "8 Service Items" ), "Sales_value", [Sales] ) 
+VAR __Output = 
+UNION ( 
+SELECTCOLUMNS ( __Base, "Retail_segment", 'Company'[Retail segment], "Grain", IF ( [IsSegmentTotal], "Total", "Detail" ), "Same_store_basis", "Base", "Time_intelligence", 'Time intelligence'[Time intelligence], "Sales", [Sales_value], "Gross_margin", [Gross_margin_value], "Gross_margin_pct", [Gross_margin_pct_value] ), 
+SELECTCOLUMNS ( __Comp, "Retail_segment", 'Company'[Retail segment], "Grain", IF ( [IsSegmentTotal], "Total", "Detail" ), "Same_store_basis", "Same-store", "Time_intelligence", 'Time intelligence'[Time intelligence], "Sales", [Sales_value], "Gross_margin", BLANK (), "Gross_margin_pct", BLANK () ) ) 
+EVALUATE __Output 
+ORDER BY [Same_store_basis], [Grain], [Retail_segment], [Time_intelligence]
