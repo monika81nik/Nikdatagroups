@@ -1,0 +1,35 @@
+// ===========================================================================
+// RUN THIS FIRST. It takes seconds and it is the whole consolidation in
+// miniature.
+//
+// The entire 16 -> 4 merge rests on ONE assumption: that
+// 'Same-store basis'[Same-store basis] can be used as a GROUPING column
+// (it is currently only ever used as a filter), and that
+// ROLLUPADDISSUBTOTAL adds the total row alongside the detail.
+//
+// EXPECTED: 8 rows -- 2 bases x (3 departments + 1 department-total row).
+//   IsDepartmentTotal = FALSE -> Department populated
+//   IsDepartmentTotal = TRUE  -> Department blank, Sales = sum of the 3
+//
+// If you get 4 rows, one basis, or an error, STOP -- the merge will not work
+// as written and nothing else in this folder is worth running.
+// ===========================================================================
+DEFINE
+    VAR __ReportDate   = DATE(2026, 8, 12)      -- set to a real report date
+    VAR __CalendarType = "Fiscal"               -- set to a real calendar type
+    VAR __Departments  = { "1 Beer, Cooler & Cider", "2 Wine", "3 Spirits" }
+
+EVALUATE
+SUMMARIZECOLUMNS (
+    ROLLUPADDISSUBTOTAL ( 'Product'[Department], "IsDepartmentTotal" ),
+    'Same-store basis'[Same-store basis],
+    TREATAS ( __Departments, 'Product'[Department] ),
+    TREATAS ( { __CalendarType }, 'Calendar type'[Calendar type] ),
+    TREATAS ( { "All stores", "Same-store" }, 'Same-store basis'[Same-store basis] ),
+    TREATAS ( { "Actual" }, 'Time intelligence'[Time intelligence] ),
+    TREATAS ( { __ReportDate }, 'Date'[Date] ),
+    TREATAS ( { FALSE () }, 'Store'[Is warehouse] ),
+    TREATAS ( { "Liquor" }, 'Product'[Retail segment] ),
+    "Sales", [Sales]
+)
+ORDER BY 'Same-store basis'[Same-store basis], [IsDepartmentTotal], 'Product'[Department]

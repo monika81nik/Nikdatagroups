@@ -1,0 +1,129 @@
+// ===========================================================================
+// The three fixes DO change displayed numbers. This shows by how much, so you
+// can take the delta to the business before you deploy.
+//
+// EXPECTED: rows where Old <> New. If Delta is 0 everywhere, the old filter
+// inconsistencies happened not to matter on this date -- check another date
+// before concluding the fixes are cosmetic.
+// ===========================================================================
+DEFINE
+    VAR __ReportDate   = DATE(2026, 8, 12)      -- set to a real report date
+    VAR __CalendarType = "Fiscal"               -- set to a real calendar type
+    VAR __TimeItems =
+        { "Vs. PY %", "WTD vs. PY %", "PTD vs. PY %", "QTD vs. PY %", "YTD vs. PY %" }
+    VAR __Named = { "Liquor Depot", "Wine & Beyond" }
+
+    // ---- Fix 1: segment Comp delta% gains the service-items exclusion -----
+    VAR __F1 =
+        SELECTCOLUMNS (
+            NATURALLEFTOUTERJOIN (
+                SELECTCOLUMNS (
+                    SUMMARIZECOLUMNS (
+                        'Company'[Retail segment], 'Time intelligence'[Time intelligence],
+                        TREATAS ( { __ReportDate }, 'Date'[Date] ),
+                        TREATAS ( { __CalendarType }, 'Calendar type'[Calendar type] ),
+                        TREATAS ( { FALSE () }, 'Store'[Is warehouse] ),
+                        TREATAS ( { "Same-store" }, 'Same-store basis'[Same-store basis] ),
+                        TREATAS ( __TimeItems, 'Time intelligence'[Time intelligence] ),
+                        "V", [Sales] ),
+                    "Seg", 'Company'[Retail segment],
+                    "TI", 'Time intelligence'[Time intelligence],
+                    "Old", [V] ),
+                SELECTCOLUMNS (
+                    SUMMARIZECOLUMNS (
+                        'Company'[Retail segment], 'Time intelligence'[Time intelligence],
+                        TREATAS ( { __ReportDate }, 'Date'[Date] ),
+                        TREATAS ( { __CalendarType }, 'Calendar type'[Calendar type] ),
+                        TREATAS ( { FALSE () }, 'Store'[Is warehouse] ),
+                        TREATAS ( { "Same-store" }, 'Same-store basis'[Same-store basis] ),
+                        TREATAS ( __TimeItems, 'Time intelligence'[Time intelligence] ),
+                        FILTER ( VALUES ( 'Product'[Department] ),
+                                 'Product'[Department] <> "8 Service Items" ),
+                        "V", [Sales] ),
+                    "Seg", 'Company'[Retail segment],
+                    "TI", 'Time intelligence'[Time intelligence],
+                    "New", [V] ) ),
+            "Fix", "1 - segment Comp gains service-items exclusion",
+            "Scope", [Seg], "TI", [TI], "Old", [Old], "New", [New],
+            "Delta", [New] - [Old] )
+
+    // ---- Fix 2: Liquor By Banner total switches Company -> Store segment --
+    VAR __F2 =
+        SELECTCOLUMNS (
+            NATURALLEFTOUTERJOIN (
+                SELECTCOLUMNS (
+                    SUMMARIZECOLUMNS (
+                        'Time intelligence'[Time intelligence],
+                        TREATAS ( { "Liquor" }, 'Company'[Retail segment] ),
+                        TREATAS ( { __CalendarType }, 'Calendar type'[Calendar type] ),
+                        TREATAS ( { "All stores" }, 'Same-store basis'[Same-store basis] ),
+                        TREATAS ( __TimeItems, 'Time intelligence'[Time intelligence] ),
+                        TREATAS ( { __ReportDate }, 'Date'[Date] ),
+                        TREATAS ( { FALSE () }, 'Store'[Is warehouse] ),
+                        FILTER ( VALUES ( 'Product'[Department] ),
+                                 'Product'[Department] <> "8 Service Items" ),
+                        "V", [Sales] ),
+                    "TI", 'Time intelligence'[Time intelligence], "Old", [V] ),
+                SELECTCOLUMNS (
+                    SUMMARIZECOLUMNS (
+                        'Time intelligence'[Time intelligence],
+                        TREATAS ( { "Liquor" }, 'Store'[Retail segment] ),
+                        TREATAS ( { __CalendarType }, 'Calendar type'[Calendar type] ),
+                        TREATAS ( { "All stores" }, 'Same-store basis'[Same-store basis] ),
+                        TREATAS ( __TimeItems, 'Time intelligence'[Time intelligence] ),
+                        TREATAS ( { __ReportDate }, 'Date'[Date] ),
+                        TREATAS ( { FALSE () }, 'Store'[Is warehouse] ),
+                        FILTER ( VALUES ( 'Product'[Department] ),
+                                 'Product'[Department] <> "8 Service Items" ),
+                        "V", [Sales] ),
+                    "TI", 'Time intelligence'[Time intelligence], "New", [V] ) ),
+            "Fix", "2 - Liquor By Banner total uses Store retail segment",
+            "Scope", "Liquor total", "TI", [TI], "Old", [Old], "New", [New],
+            "Delta", [New] - [Old] )
+
+    // ---- Fix 3: banner x dept comp read at its own grain ------------------
+    // OLD showed the SAME department-level figure against every banner.
+    VAR __OldDeptLevel =
+        SELECTCOLUMNS (
+            SUMMARIZECOLUMNS (
+                'Product'[Department], 'Time intelligence'[Time intelligence],
+                TREATAS ( { "1 Beer, Cooler & Cider", "2 Wine", "3 Spirits" },
+                          'Product'[Department] ),
+                TREATAS ( { __CalendarType }, 'Calendar type'[Calendar type] ),
+                TREATAS ( { "Same-store" }, 'Same-store basis'[Same-store basis] ),
+                TREATAS ( __TimeItems, 'Time intelligence'[Time intelligence] ),
+                TREATAS ( { __ReportDate }, 'Date'[Date] ),
+                TREATAS ( { FALSE () }, 'Store'[Is warehouse] ),
+                TREATAS ( { "Liquor" }, 'Product'[Retail segment] ),
+                "V", [Sales] ),
+            "Dept", 'Product'[Department],
+            "TI", 'Time intelligence'[Time intelligence], "Old", [V] )
+
+    VAR __NewBannerLevel =
+        SELECTCOLUMNS (
+            SUMMARIZECOLUMNS (
+                'Store'[Banner], 'Product'[Department],
+                'Time intelligence'[Time intelligence],
+                TREATAS ( __Named, 'Store'[Banner] ),
+                TREATAS ( { "1 Beer, Cooler & Cider", "2 Wine", "3 Spirits" },
+                          'Product'[Department] ),
+                TREATAS ( { __CalendarType }, 'Calendar type'[Calendar type] ),
+                TREATAS ( { "Same-store" }, 'Same-store basis'[Same-store basis] ),
+                TREATAS ( __TimeItems, 'Time intelligence'[Time intelligence] ),
+                TREATAS ( { __ReportDate }, 'Date'[Date] ),
+                TREATAS ( { FALSE () }, 'Store'[Is warehouse] ),
+                TREATAS ( { "Liquor" }, 'Product'[Retail segment] ),
+                "V", [Sales] ),
+            "Banner", 'Store'[Banner], "Dept", 'Product'[Department],
+            "TI", 'Time intelligence'[Time intelligence], "New", [V] )
+
+    VAR __F3 =
+        SELECTCOLUMNS (
+            NATURALLEFTOUTERJOIN ( __NewBannerLevel, __OldDeptLevel ),
+            "Fix", "3 - banner x dept comp read at its own grain",
+            "Scope", [Banner] & " / " & [Dept], "TI", [TI],
+            "Old", [Old], "New", [New], "Delta", [New] - [Old] )
+
+EVALUATE
+FILTER ( UNION ( __F1, __F2, __F3 ), [Delta] <> 0 || ISBLANK ( [Delta] ) )
+ORDER BY [Fix], [Scope], [TI]

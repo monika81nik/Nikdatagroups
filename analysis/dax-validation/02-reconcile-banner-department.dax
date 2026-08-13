@@ -1,0 +1,176 @@
+// ===========================================================================
+// Reconciles dsBannerDepartmentAll against dsBannersDepartment (detail) and
+// dsBannerDepartmentTotal / dsBannerDepartmentCompTotal (banner totals).
+// These carried an identical filter set -- zero-change merge.
+//
+// EXPECTED: 0 rows.
+//
+// Detail|Same-store is excluded from the comparison: the old definition had
+// no live equivalent (dsBannerDepartmentComp was never referenced). Those
+// rows are new, and they are what fixes the banner comp bug.
+// ===========================================================================
+DEFINE
+    VAR __ReportDate   = DATE(2026, 8, 12)      -- set to a real report date
+    VAR __CalendarType = "Fiscal"               -- set to a real calendar type
+    VAR __TimeItems =
+        { "Actual", "Vs. PY %", "WTD", "WTD vs. PY %", "PTD", "PTD vs. PY %",
+          "QTD", "QTD vs. PY %", "YTD", "YTD vs. PY %" }
+    VAR __Departments = { "1 Beer, Cooler & Cider", "2 Wine", "3 Spirits" }
+    VAR __Named = { "Liquor Depot", "Wine & Beyond" }
+    VAR __Ace   = { "Ace Liquor", "Deep Discount Liquor" }
+
+    VAR __OldNamedDetail =
+        SELECTCOLUMNS (
+            SUMMARIZECOLUMNS (
+                'Store'[Banner], 'Product'[Department],
+                'Time intelligence'[Time intelligence],
+                TREATAS ( __Named, 'Store'[Banner] ),
+                TREATAS ( __Departments, 'Product'[Department] ),
+                TREATAS ( { __CalendarType }, 'Calendar type'[Calendar type] ),
+                TREATAS ( { "All stores" }, 'Same-store basis'[Same-store basis] ),
+                TREATAS ( __TimeItems, 'Time intelligence'[Time intelligence] ),
+                TREATAS ( { __ReportDate }, 'Date'[Date] ),
+                TREATAS ( { FALSE () }, 'Store'[Is warehouse] ),
+                TREATAS ( { "Liquor" }, 'Product'[Retail segment] ),
+                "S", [Sales] ),
+            "Slice", "Detail|All stores", "Banner", 'Store'[Banner],
+            "Dept", 'Product'[Department],
+            "TI", 'Time intelligence'[Time intelligence], "Sales", [S] )
+
+    VAR __OldAceDetail =
+        SELECTCOLUMNS (
+            SUMMARIZECOLUMNS (
+                'Product'[Department], 'Time intelligence'[Time intelligence],
+                TREATAS ( __Ace, 'Store'[Banner] ),
+                TREATAS ( __Departments, 'Product'[Department] ),
+                TREATAS ( { __CalendarType }, 'Calendar type'[Calendar type] ),
+                TREATAS ( { "All stores" }, 'Same-store basis'[Same-store basis] ),
+                TREATAS ( __TimeItems, 'Time intelligence'[Time intelligence] ),
+                TREATAS ( { __ReportDate }, 'Date'[Date] ),
+                TREATAS ( { FALSE () }, 'Store'[Is warehouse] ),
+                TREATAS ( { "Liquor" }, 'Product'[Retail segment] ),
+                "S", [Sales] ),
+            "Slice", "Detail|All stores", "Banner", "Ace Liquor / DDL",
+            "Dept", 'Product'[Department],
+            "TI", 'Time intelligence'[Time intelligence], "Sales", [S] )
+
+    VAR __OldNamedTotalAll =
+        SELECTCOLUMNS (
+            SUMMARIZECOLUMNS (
+                'Store'[Banner], 'Time intelligence'[Time intelligence],
+                TREATAS ( __Named, 'Store'[Banner] ),
+                TREATAS ( __Departments, 'Product'[Department] ),
+                TREATAS ( { __CalendarType }, 'Calendar type'[Calendar type] ),
+                TREATAS ( { "All stores" }, 'Same-store basis'[Same-store basis] ),
+                TREATAS ( __TimeItems, 'Time intelligence'[Time intelligence] ),
+                TREATAS ( { __ReportDate }, 'Date'[Date] ),
+                TREATAS ( { FALSE () }, 'Store'[Is warehouse] ),
+                TREATAS ( { "Liquor" }, 'Product'[Retail segment] ),
+                "S", [Sales] ),
+            "Slice", "Total|All stores", "Banner", 'Store'[Banner], "Dept", "",
+            "TI", 'Time intelligence'[Time intelligence], "Sales", [S] )
+
+    VAR __OldAceTotalAll =
+        SELECTCOLUMNS (
+            SUMMARIZECOLUMNS (
+                'Time intelligence'[Time intelligence],
+                TREATAS ( __Ace, 'Store'[Banner] ),
+                TREATAS ( __Departments, 'Product'[Department] ),
+                TREATAS ( { __CalendarType }, 'Calendar type'[Calendar type] ),
+                TREATAS ( { "All stores" }, 'Same-store basis'[Same-store basis] ),
+                TREATAS ( __TimeItems, 'Time intelligence'[Time intelligence] ),
+                TREATAS ( { __ReportDate }, 'Date'[Date] ),
+                TREATAS ( { FALSE () }, 'Store'[Is warehouse] ),
+                TREATAS ( { "Liquor" }, 'Product'[Retail segment] ),
+                "S", [Sales] ),
+            "Slice", "Total|All stores", "Banner", "Ace Liquor / DDL", "Dept", "",
+            "TI", 'Time intelligence'[Time intelligence], "Sales", [S] )
+
+    VAR __OldNamedTotalComp =
+        SELECTCOLUMNS (
+            SUMMARIZECOLUMNS (
+                'Store'[Banner], 'Time intelligence'[Time intelligence],
+                TREATAS ( __Named, 'Store'[Banner] ),
+                TREATAS ( __Departments, 'Product'[Department] ),
+                TREATAS ( { __CalendarType }, 'Calendar type'[Calendar type] ),
+                TREATAS ( { "Same-store" }, 'Same-store basis'[Same-store basis] ),
+                TREATAS ( __TimeItems, 'Time intelligence'[Time intelligence] ),
+                TREATAS ( { __ReportDate }, 'Date'[Date] ),
+                TREATAS ( { FALSE () }, 'Store'[Is warehouse] ),
+                TREATAS ( { "Liquor" }, 'Product'[Retail segment] ),
+                "S", [Sales] ),
+            "Slice", "Total|Same-store", "Banner", 'Store'[Banner], "Dept", "",
+            "TI", 'Time intelligence'[Time intelligence], "Sales", [S] )
+
+    VAR __OldAceTotalComp =
+        SELECTCOLUMNS (
+            SUMMARIZECOLUMNS (
+                'Time intelligence'[Time intelligence],
+                TREATAS ( __Ace, 'Store'[Banner] ),
+                TREATAS ( __Departments, 'Product'[Department] ),
+                TREATAS ( { __CalendarType }, 'Calendar type'[Calendar type] ),
+                TREATAS ( { "Same-store" }, 'Same-store basis'[Same-store basis] ),
+                TREATAS ( __TimeItems, 'Time intelligence'[Time intelligence] ),
+                TREATAS ( { __ReportDate }, 'Date'[Date] ),
+                TREATAS ( { FALSE () }, 'Store'[Is warehouse] ),
+                TREATAS ( { "Liquor" }, 'Product'[Retail segment] ),
+                "S", [Sales] ),
+            "Slice", "Total|Same-store", "Banner", "Ace Liquor / DDL", "Dept", "",
+            "TI", 'Time intelligence'[Time intelligence], "Sales", [S] )
+
+    VAR __Old =
+        UNION ( __OldNamedDetail, __OldAceDetail, __OldNamedTotalAll,
+                __OldAceTotalAll, __OldNamedTotalComp, __OldAceTotalComp )
+
+    VAR __NewNamed =
+        SELECTCOLUMNS (
+            SUMMARIZECOLUMNS (
+                'Store'[Banner],
+                ROLLUPADDISSUBTOTAL ( 'Product'[Department], "IsDepartmentTotal" ),
+                'Same-store basis'[Same-store basis],
+                'Time intelligence'[Time intelligence],
+                TREATAS ( __Named, 'Store'[Banner] ),
+                TREATAS ( __Departments, 'Product'[Department] ),
+                TREATAS ( { __CalendarType }, 'Calendar type'[Calendar type] ),
+                TREATAS ( { "All stores", "Same-store" }, 'Same-store basis'[Same-store basis] ),
+                TREATAS ( __TimeItems, 'Time intelligence'[Time intelligence] ),
+                TREATAS ( { __ReportDate }, 'Date'[Date] ),
+                TREATAS ( { FALSE () }, 'Store'[Is warehouse] ),
+                TREATAS ( { "Liquor" }, 'Product'[Retail segment] ),
+                "S", [Sales] ),
+            "Slice", IF ( [IsDepartmentTotal], "Total", "Detail" ) & "|"
+                & 'Same-store basis'[Same-store basis],
+            "Banner", 'Store'[Banner],
+            "Dept", IF ( [IsDepartmentTotal], "", 'Product'[Department] ),
+            "TI", 'Time intelligence'[Time intelligence], "Sales", [S] )
+
+    VAR __NewAce =
+        SELECTCOLUMNS (
+            SUMMARIZECOLUMNS (
+                ROLLUPADDISSUBTOTAL ( 'Product'[Department], "IsDepartmentTotal" ),
+                'Same-store basis'[Same-store basis],
+                'Time intelligence'[Time intelligence],
+                TREATAS ( __Ace, 'Store'[Banner] ),
+                TREATAS ( __Departments, 'Product'[Department] ),
+                TREATAS ( { __CalendarType }, 'Calendar type'[Calendar type] ),
+                TREATAS ( { "All stores", "Same-store" }, 'Same-store basis'[Same-store basis] ),
+                TREATAS ( __TimeItems, 'Time intelligence'[Time intelligence] ),
+                TREATAS ( { __ReportDate }, 'Date'[Date] ),
+                TREATAS ( { FALSE () }, 'Store'[Is warehouse] ),
+                TREATAS ( { "Liquor" }, 'Product'[Retail segment] ),
+                "S", [Sales] ),
+            "Slice", IF ( [IsDepartmentTotal], "Total", "Detail" ) & "|"
+                & 'Same-store basis'[Same-store basis],
+            "Banner", "Ace Liquor / DDL",
+            "Dept", IF ( [IsDepartmentTotal], "", 'Product'[Department] ),
+            "TI", 'Time intelligence'[Time intelligence], "Sales", [S] )
+
+    VAR __New =
+        FILTER ( UNION ( __NewNamed, __NewAce ), [Slice] <> "Detail|Same-store" )
+
+EVALUATE
+UNION (
+    ADDCOLUMNS ( EXCEPT ( __Old, __New ), "Side", "in OLD only" ),
+    ADDCOLUMNS ( EXCEPT ( __New, __Old ), "Side", "in NEW only" )
+)
+ORDER BY [Side], [Slice], [Banner], [Dept], [TI]
