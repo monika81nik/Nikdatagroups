@@ -1,0 +1,15 @@
+DEFINE 
+VAR __ReportDate = DATE(2026,8,12) 
+VAR __CalendarType = "Fiscal" 
+VAR __TimeItems = {"Actual","Vs. PY %","WTD","WTD vs. PY %","PTD","PTD vs. PY %","QTD","QTD vs. PY %","YTD","YTD vs. PY %"} 
+VAR __Departments = {"1 Beer, Cooler & Cider","2 Wine","3 Spirits"} 
+VAR __Other = 
+SUMMARIZECOLUMNS('Store'[Banner],'Time intelligence'[Time intelligence],TREATAS({"Liquor Depot","Wine & Beyond"},'Store'[Banner]),TREATAS(__Departments,'Product'[Department]),TREATAS({__CalendarType},'Calendar type'[Calendar type]),TREATAS({"All stores"},'Same-store basis'[Same-store basis]),TREATAS(__TimeItems,'Time intelligence'[Time intelligence]),TREATAS({__ReportDate},'Date'[Date]),TREATAS({FALSE()},'Store'[Is warehouse]),TREATAS({"Liquor"},'Product'[Retail segment]),"Sales_value",[Sales],"Gross_margin_value",[Gross margin],"Gross_margin_pct_value",IF(SELECTEDVALUE('Time intelligence'[Time intelligence]) IN {"Actual","WTD","PTD","QTD","YTD"},[Gross margin %],BLANK())) 
+VAR __AceDDL = 
+SUMMARIZECOLUMNS('Time intelligence'[Time intelligence],TREATAS({"Ace Liquor","Deep Discount Liquor"},'Store'[Banner]),TREATAS(__Departments,'Product'[Department]),TREATAS({__CalendarType},'Calendar type'[Calendar type]),TREATAS({"All stores"},'Same-store basis'[Same-store basis]),TREATAS(__TimeItems,'Time intelligence'[Time intelligence]),TREATAS({__ReportDate},'Date'[Date]),TREATAS({FALSE()},'Store'[Is warehouse]),TREATAS({"Liquor"},'Product'[Retail segment]),"Sales_value",[Sales],"Gross_margin_value",[Gross margin],"Gross_margin_pct_value",IF(SELECTEDVALUE('Time intelligence'[Time intelligence]) IN {"Actual","WTD","PTD","QTD","YTD"},[Gross margin %],BLANK())) 
+VAR __Output = 
+UNION(
+SELECTCOLUMNS(__Other,"Banner",'Store'[Banner],"Time_intelligence",'Time intelligence'[Time intelligence],"Sales",[Sales_value],"Gross_margin",[Gross_margin_value],"Gross_margin_pct",[Gross_margin_pct_value]),
+SELECTCOLUMNS(__AceDDL,"Banner","Ace Liquor / DDL","Time_intelligence",'Time intelligence'[Time intelligence],"Sales",[Sales_value],"Gross_margin",[Gross_margin_value],"Gross_margin_pct",[Gross_margin_pct_value])) 
+EVALUATE __Output 
+ORDER BY [Banner],[Time_intelligence]

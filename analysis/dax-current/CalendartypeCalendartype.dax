@@ -1,0 +1,3 @@
+EVALUATE 
+SELECTCOLUMNS (ADDCOLUMNS (
+SUMMARIZECOLUMNS (ROLLUPADDISSUBTOTAL ('Calendar type'[Calendar type], "h0"), RSCustomDaxFilter(@DateDate,EqualToCondition,[Date].[Date],DateTime)), "ParameterLevel", if ([h0], 0, 1)), "ParameterCaption", SWITCH([ParameterLevel], 1, IF (ISBLANK ('Calendar type'[Calendar type]),"" & 'Calendar type'[Calendar type],'Calendar type'[Calendar type]), "Blank()"), "ParameterValue", IF (ISBLANK ('Calendar type'[Calendar type]),"" & 'Calendar type'[Calendar type],'Calendar type'[Calendar type]), "ParameterLevel", [ParameterLevel], "'Calendar type'[Calendar type]", 'Calendar type'[Calendar type]) order by 'Calendar type'[Calendar type], [ParameterLevel]

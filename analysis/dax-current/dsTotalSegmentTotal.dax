@@ -1,0 +1,8 @@
+DEFINE 
+VAR __ReportDate = DATE(2026,8,12) 
+VAR __CalendarType = "Fiscal" 
+VAR __Result = 
+SUMMARIZECOLUMNS ( 'Time intelligence'[Time intelligence], TREATAS ( { __ReportDate }, 'Date'[Date] ), TREATAS ( { __CalendarType }, 'Calendar type'[Calendar type] ), TREATAS ( { FALSE() }, 'Store'[Is warehouse] ), FILTER ( VALUES ( 'Product'[Department] ), 'Product'[Department] <> "8 Service Items" ), "Sales_value", [Sales], "Gross_margin_value", [Gross margin], "Gross_margin_pct_value", IF ( SELECTEDVALUE ( 'Time intelligence'[Time intelligence] ) IN { "Actual", "WTD", "PTD", "QTD", "YTD" }, [Gross margin %], BLANK() ) ) 
+EVALUATE 
+SELECTCOLUMNS ( __Result, "Time_intelligence", 'Time intelligence'[Time intelligence], "Sales", [Sales_value], "Gross_margin", [Gross_margin_value], "Gross_margin_pct", [Gross_margin_pct_value] ) 
+ORDER BY [Time_intelligence]

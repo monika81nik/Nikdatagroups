@@ -1,0 +1,9 @@
+DEFINE 
+VAR __ReportDate = DATE(2026,8,12) 
+VAR __CalendarType = "Fiscal" 
+VAR __TimeItems = { "Vs. PY %","WTD vs. PY %","PTD vs. PY %","QTD vs. PY %","YTD vs. PY %" } 
+VAR __Result = 
+SUMMARIZECOLUMNS ( 'Time intelligence'[Time intelligence], TREATAS ( { "Liquor" }, 'Company'[Retail segment] ), TREATAS ( { __CalendarType }, 'Calendar type'[Calendar type] ), TREATAS ( { "Same-store" }, 'Same-store basis'[Same-store basis] ), TREATAS ( __TimeItems, 'Time intelligence'[Time intelligence] ), TREATAS ( { __ReportDate }, 'Date'[Date] ), TREATAS ( { FALSE() }, 'Store'[Is warehouse] ), FILTER ( ALL ( 'Product'[Department] ), 'Product'[Department] <> "8 Service Items" ), "Sales_value", [Sales] ) 
+EVALUATE 
+SELECTCOLUMNS ( __Result, "Time_intelligence", 'Time intelligence'[Time intelligence], "Sales", [Sales_value] ) 
+ORDER BY [Time_intelligence]

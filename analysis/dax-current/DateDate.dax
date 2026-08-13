@@ -1,0 +1,3 @@
+EVALUATE 
+SELECTCOLUMNS( FILTER( ALL('Date'[Date]), 'Date'[Date] <= TODAY() - 1 ), "ParameterCaption", FORMAT('Date'[Date], "yyyy-MM-dd"), "ParameterValue", 'Date'[Date], "ParameterLevel", 1 ) 
+ORDER BY [ParameterValue] DESC

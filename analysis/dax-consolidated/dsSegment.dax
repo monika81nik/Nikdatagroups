@@ -1,0 +1,47 @@
+// ============================================================================
+// dsSegment  --  REPLACES: dsSegmentTotal + dsTotalSegmentTotal   (2 -> 1)
+// Semantics: EXACT. The grand-total row is the natural rollup of the segment
+// rows -- identical filters, so ROLLUPADDISSUBTOTAL returns byte-identical
+// numbers to the separate dsTotalSegmentTotal query.
+//
+// Row selection in the RDL:
+//   detail rows  -> Fields!Is_segment_total.Value = False
+//   total row    -> Fields!Is_segment_total.Value = True
+// ============================================================================
+DEFINE
+    VAR __ReportDate   = DATE(2026, 8, 12)          -- Parameters!DateDate
+    VAR __CalendarType = "Fiscal"                   -- Parameters!Calendartype
+    VAR __BaseItems    = { "Actual", "WTD", "PTD", "QTD", "YTD" }
+
+    VAR __Result =
+        SUMMARIZECOLUMNS (
+            ROLLUPADDISSUBTOTAL ( 'Company'[Retail segment], "IsSegmentTotal" ),
+            'Time intelligence'[Time intelligence],
+            TREATAS ( { __ReportDate }, 'Date'[Date] ),
+            TREATAS ( { __CalendarType }, 'Calendar type'[Calendar type] ),
+            TREATAS ( { FALSE () }, 'Store'[Is warehouse] ),
+            FILTER (
+                VALUES ( 'Product'[Department] ),
+                'Product'[Department] <> "8 Service Items"
+            ),
+            "Sales_value", [Sales],
+            "Gross_margin_value", [Gross margin],
+            "Gross_margin_pct_value",
+                IF (
+                    SELECTEDVALUE ( 'Time intelligence'[Time intelligence] ) IN __BaseItems,
+                    [Gross margin %],
+                    BLANK ()
+                )
+        )
+
+EVALUATE
+SELECTCOLUMNS (
+    __Result,
+    "Retail_segment", 'Company'[Retail segment],
+    "Is_segment_total", [IsSegmentTotal],
+    "Time_intelligence", 'Time intelligence'[Time intelligence],
+    "Sales", [Sales_value],
+    "Gross_margin", [Gross_margin_value],
+    "Gross_margin_pct", [Gross_margin_pct_value]
+)
+ORDER BY [Is_segment_total], [Retail_segment], [Time_intelligence]

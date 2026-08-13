@@ -1,0 +1,14 @@
+DEFINE 
+VAR __ReportDate = DATE(2026,8,12) 
+VAR __CalendarType = "Fiscal" 
+VAR __TimeItems = { "Vs. PY %","WTD vs. PY %","PTD vs. PY %","QTD vs. PY %","YTD vs. PY %" } 
+VAR __Other = 
+SUMMARIZECOLUMNS ( 'Store'[Banner], 'Time intelligence'[Time intelligence], TREATAS ( { __CalendarType }, 'Calendar type'[Calendar type] ), TREATAS ( { "Same-store" }, 'Same-store basis'[Same-store basis] ), TREATAS ( __TimeItems, 'Time intelligence'[Time intelligence] ), TREATAS ( { __ReportDate }, 'Date'[Date] ), TREATAS ( { FALSE() }, 'Store'[Is warehouse] ), TREATAS ( { "Liquor" }, 'Store'[Retail segment] ), FILTER ( ALL ( 'Store'[Banner] ), NOT ( 'Store'[Banner] IN { "Ace Liquor", "Deep Discount Liquor" } ) ), FILTER ( ALL ( 'Product'[Department] ), 'Product'[Department] <> "8 Service Items" ), "Sales_value", [Sales] ) 
+VAR __AceDDL = 
+SUMMARIZECOLUMNS ( 'Time intelligence'[Time intelligence], TREATAS ( { __CalendarType }, 'Calendar type'[Calendar type] ), TREATAS ( { "Same-store" }, 'Same-store basis'[Same-store basis] ), TREATAS ( __TimeItems, 'Time intelligence'[Time intelligence] ), TREATAS ( { __ReportDate }, 'Date'[Date] ), TREATAS ( { FALSE() }, 'Store'[Is warehouse] ), TREATAS ( { "Liquor" }, 'Store'[Retail segment] ), TREATAS ( { "Ace Liquor", "Deep Discount Liquor" }, 'Store'[Banner] ), FILTER ( ALL ( 'Product'[Department] ), 'Product'[Department] <> "8 Service Items" ), "Sales_value", [Sales] ) 
+VAR __Output = 
+UNION ( 
+SELECTCOLUMNS ( __Other, "Banner", 'Store'[Banner], "Time_intelligence", 'Time intelligence'[Time intelligence], "Sales", [Sales_value] ), 
+SELECTCOLUMNS ( __AceDDL, "Banner", "Ace Liquor / DDL", "Time_intelligence", 'Time intelligence'[Time intelligence], "Sales", [Sales_value] ) ) 
+EVALUATE __Output 
+ORDER BY [Banner], [Time_intelligence]

@@ -1,0 +1,80 @@
+// ============================================================================
+// dsLiquorDepartmentAll  --  REPLACES 4 datasets   (4 -> 1)
+//     dsLiquorDepartment           (Department x TI, All stores)
+//     dsLiquorDepartmentComp       (Department x TI, Same-store)
+//     dsTotalLiquorDepartment      (TI,             All stores)
+//     dsTotalLiquorDepartmentComp  (TI,             Same-store)
+//
+// Semantics: EXACT. All four carry an IDENTICAL filter set --
+//     'Product'[Retail segment] = "Liquor", __Departments, __TimeItems,
+//     'Date'[Date], 'Calendar type', 'Store'[Is warehouse] = FALSE
+// -- and differ ONLY by (a) the 'Same-store basis' member and (b) whether
+// Department is in the group-by. So one query with 'Same-store basis' promoted
+// to a grouping column plus a Department rollup reproduces all four exactly.
+//
+// Row selection in the RDL:
+//   dsLiquorDepartment          -> Same_store_basis="All stores" AND Is_department_total=False
+//   dsLiquorDepartmentComp      -> Same_store_basis="Same-store" AND Is_department_total=False
+//   dsTotalLiquorDepartment     -> Same_store_basis="All stores" AND Is_department_total=True
+//   dsTotalLiquorDepartmentComp -> Same_store_basis="Same-store" AND Is_department_total=True
+// ============================================================================
+DEFINE
+    VAR __ReportDate   = DATE(2026, 8, 12)          -- Parameters!DateDate
+    VAR __CalendarType = "Fiscal"                   -- Parameters!Calendartype
+
+    VAR __TimeItems =
+        { "Actual", "Vs. PY %", "WTD", "WTD vs. PY %", "PTD", "PTD vs. PY %",
+          "QTD", "QTD vs. PY %", "YTD", "YTD vs. PY %" }
+
+    VAR __BaseItems   = { "Actual", "WTD", "PTD", "QTD", "YTD" }
+    VAR __Departments = { "1 Beer, Cooler & Cider", "2 Wine", "3 Spirits" }
+
+    VAR __Result =
+        SUMMARIZECOLUMNS (
+            ROLLUPADDISSUBTOTAL ( 'Product'[Department], "IsDepartmentTotal" ),
+            'Same-store basis'[Same-store basis],
+            'Time intelligence'[Time intelligence],
+            TREATAS ( __Departments, 'Product'[Department] ),
+            TREATAS ( { __CalendarType }, 'Calendar type'[Calendar type] ),
+            TREATAS ( { "All stores", "Same-store" }, 'Same-store basis'[Same-store basis] ),
+            TREATAS ( __TimeItems, 'Time intelligence'[Time intelligence] ),
+            TREATAS ( { __ReportDate }, 'Date'[Date] ),
+            TREATAS ( { FALSE () }, 'Store'[Is warehouse] ),
+            TREATAS ( { "Liquor" }, 'Product'[Retail segment] ),
+            "Sales_value", [Sales],
+            "Gross_margin_value", [Gross margin],
+            "Gross_margin_pct_value",
+                IF (
+                    SELECTEDVALUE ( 'Time intelligence'[Time intelligence] ) IN __BaseItems,
+                    [Gross margin %],
+                    BLANK ()
+                )
+        )
+
+EVALUATE
+SELECTCOLUMNS (
+    __Result,
+    "Department",
+        SWITCH (
+            'Product'[Department],
+            "1 Beer, Cooler & Cider", "Beer",
+            "2 Wine", "Wine",
+            "3 Spirits", "Spirits",
+            'Product'[Department]
+        ),
+    "Department_sort",
+        SWITCH (
+            'Product'[Department],
+            "1 Beer, Cooler & Cider", 1,
+            "2 Wine", 2,
+            "3 Spirits", 3,
+            99
+        ),
+    "Is_department_total", [IsDepartmentTotal],
+    "Same_store_basis", 'Same-store basis'[Same-store basis],
+    "Time_intelligence", 'Time intelligence'[Time intelligence],
+    "Sales", [Sales_value],
+    "Gross_margin", [Gross_margin_value],
+    "Gross_margin_pct", [Gross_margin_pct_value]
+)
+ORDER BY [Same_store_basis], [Is_department_total], [Department_sort], [Time_intelligence]
