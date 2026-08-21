@@ -1,0 +1,116 @@
+table v_fact_daily_product_reporting
+	lineageTag: 467ef032-b1b9-46e1-a23a-c9f82d11a91e
+
+	column date
+		dataType: dateTime
+		isHidden
+		formatString: Long Date
+		sourceProviderType: date
+		lineageTag: 5b214635-92c3-40ca-b687-15b96df01847
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column legal_entity
+		dataType: string
+		isHidden
+		sourceProviderType: varchar(8000)
+		lineageTag: 7820b00d-3a55-499b-9533-c3a4453339dc
+		summarizeBy: none
+		sourceColumn: legal_entity
+
+		annotation SummarizationSetBy = Automatic
+
+	column store_number
+		dataType: string
+		isHidden
+		sourceProviderType: varchar(8000)
+		lineageTag: e0aab649-850d-4e9b-94a6-b313aa42884d
+		summarizeBy: none
+		sourceColumn: store_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column department_group
+		dataType: string
+		isNullable: false
+		sourceProviderType: varchar(7)
+		lineageTag: a6af2112-d128-4a91-ba60-91a39cb3edb4
+		summarizeBy: none
+		sourceColumn: department_group
+		sortByColumn: department_sort
+
+		annotation SummarizationSetBy = Automatic
+
+	column department_sort
+		dataType: int64
+		isHidden
+		isNullable: false
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 72b21475-0083-4f51-90f2-698543fca5d4
+		summarizeBy: none
+		sourceColumn: department_sort
+
+		annotation SummarizationSetBy = Automatic
+
+	column category_group
+		dataType: string
+		isNullable: false
+		sourceProviderType: varchar(16)
+		lineageTag: 977af1e7-3006-47e3-b5c8-265b7c4f5d73
+		summarizeBy: none
+		sourceColumn: category_group
+		sortByColumn: category_sort
+
+		annotation SummarizationSetBy = Automatic
+
+	column category_sort
+		dataType: int64
+		isHidden
+		isNullable: false
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 01cec2ee-202b-4acd-944b-9166d24f3387
+		summarizeBy: none
+		sourceColumn: category_sort
+
+		annotation SummarizationSetBy = Automatic
+
+	column sales
+		dataType: double
+		sourceProviderType: decimal(38, 2)
+		lineageTag: 809e4d57-aa20-4631-9387-07c3ff2d4eb6
+		summarizeBy: sum
+		sourceColumn: sales
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column cost_of_goods_sold
+		dataType: double
+		sourceProviderType: decimal(38, 2)
+		lineageTag: 2e0ba5e0-6736-4489-bfbe-05a327762350
+		summarizeBy: sum
+		sourceColumn: cost_of_goods_sold
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition v_fact_daily_product_reporting = m
+		mode: directQuery
+		source =
+				let
+				    Source = Sql.Databases("ruvhxnnahkrefexpuevnfsrhbq-kma5hthqo2dulfn5zcxn5hboji.datawarehouse.fabric.microsoft.com"),
+				    global_retail_bi = Source{[Name="global_retail_bi"]}[Data],
+				    dbo_v_fact_daily_product_reporting = global_retail_bi{[Schema="dbo",Item="v_fact_daily_product_reporting"]}[Data]
+				in
+				    dbo_v_fact_daily_product_reporting
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,155 @@
+table StoreBasis
+	lineageTag: 00defb04-2212-4bde-81e8-40485f24db8c
+
+	calculationGroup
+		precedence: 40
+
+		calculationItem AllStores = SELECTEDMEASURE ()
+			ordinal: 0
+
+		calculationItem SameStore =
+				VAR CalendarSelection =
+				    SELECTEDVALUE (
+				        CalendarType[CalendarType],
+				        "Fiscal"
+				    )
+				
+				VAR FiscalMonths =
+				    VALUES (
+				        'dim_date'[fiscal_year_month_integer]
+				    )
+				
+				VAR PriorFiscalMonths =
+				    SELECTCOLUMNS (
+				        FiscalMonths,
+				        "FiscalMonth",
+				        'dim_date'[fiscal_year_month_integer] - 100
+				    )
+				
+				VAR CurrentFiscalPairs =
+				    CALCULATETABLE (
+				        SELECTCOLUMNS (
+				            'fiscal_same_store_schedule',
+				            "PeriodKey",
+				                'fiscal_same_store_schedule'[fiscal_year_month_integer],
+				            "StoreNumber",
+				                'fiscal_same_store_schedule'[store_number]
+				        ),
+				        TREATAS (
+				            FiscalMonths,
+				            'fiscal_same_store_schedule'[fiscal_year_month_integer]
+				        )
+				    )
+				
+				VAR PriorFiscalPairs =
+				    SELECTCOLUMNS (
+				        CALCULATETABLE (
+				            'fiscal_same_store_schedule',
+				            TREATAS (
+				                PriorFiscalMonths,
+				                'fiscal_same_store_schedule'[fiscal_year_month_integer]
+				            )
+				        ),
+				        "PeriodKey",
+				            'fiscal_same_store_schedule'[fiscal_year_month_integer] + 100,
+				        "StoreNumber",
+				            'fiscal_same_store_schedule'[store_number]
+				    )
+				
+				VAR EligibleFiscalPairs =
+				    INTERSECT (
+				        CurrentFiscalPairs,
+				        PriorFiscalPairs
+				    )
+				
+				VAR RetailWeeks =
+				    CALCULATETABLE (
+				        VALUES (
+				            'dim_date'[retail_year_week_integer]
+				        ),
+				        'dim_date'[is_53rd_retail_week] = FALSE ()
+				    )
+				
+				VAR PriorRetailWeeks =
+				    SELECTCOLUMNS (
+				        RetailWeeks,
+				        "RetailWeek",
+				        'dim_date'[retail_year_week_integer] - 100
+				    )
+				
+				VAR CurrentRetailPairs =
+				    CALCULATETABLE (
+				        SELECTCOLUMNS (
+				            'retail_same_store_schedule',
+				            "PeriodKey",
+				                'retail_same_store_schedule'[retail_year_week_integer],
+				            "StoreNumber",
+				                'retail_same_store_schedule'[store_number]
+				        ),
+				        TREATAS (
+				            RetailWeeks,
+				            'retail_same_store_schedule'[retail_year_week_integer]
+				        )
+				    )
+				
+				VAR PriorRetailPairs =
+				    SELECTCOLUMNS (
+				        CALCULATETABLE (
+				            'retail_same_store_schedule',
+				            TREATAS (
+				                PriorRetailWeeks,
+				                'retail_same_store_schedule'[retail_year_week_integer]
+				            )
+				        ),
+				        "PeriodKey",
+				            'retail_same_store_schedule'[retail_year_week_integer] + 100,
+				        "StoreNumber",
+				            'retail_same_store_schedule'[store_number]
+				    )
+				
+				VAR EligibleRetailPairs =
+				    INTERSECT (
+				        CurrentRetailPairs,
+				        PriorRetailPairs
+				    )
+				
+				RETURN
+				    IF (
+				        CalendarSelection = "Retail",
+				        CALCULATE (
+				            SELECTEDMEASURE (),
+				            TREATAS (
+				                EligibleRetailPairs,
+				                'dim_date'[retail_year_week_integer],
+				                'v_dim_store'[store_number]
+				            )
+				        ),
+				        CALCULATE (
+				            SELECTEDMEASURE (),
+				            TREATAS (
+				                EligibleFiscalPairs,
+				                'dim_date'[fiscal_year_month_integer],
+				                'v_dim_store'[store_number]
+				            )
+				        )
+				    )
+			ordinal: 1
+
+	column StoreBasisName
+		dataType: string
+		lineageTag: 866dc43b-f358-4ec4-95c6-0e6d464720d4
+		summarizeBy: none
+		sourceColumn: Name
+		sortByColumn: StoreBasisOrdinal
+
+		annotation SummarizationSetBy = Automatic
+
+	column StoreBasisOrdinal
+		dataType: int64
+		formatString: 0
+		lineageTag: 65558f6a-2b8e-4a62-bd2a-7027406c62b8
+		summarizeBy: sum
+		sourceColumn: Ordinal
+
+		annotation SummarizationSetBy = Automatic
+

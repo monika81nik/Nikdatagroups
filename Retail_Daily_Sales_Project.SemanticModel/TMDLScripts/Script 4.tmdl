@@ -1,0 +1,174 @@
+createOrReplace
+
+    table TimePeriod
+
+        calculationGroup
+            precedence: 20
+
+            calculationItem Actual =
+                    SELECTEDMEASURE ()
+                ordinal: 0
+
+            calculationItem WTD =
+                    VAR SelectedDate =
+                        MAX ( 'dim_date'[date] )
+
+                    VAR CalendarSelection =
+                        SELECTEDVALUE (
+                            CalendarType[CalendarType],
+                            "Fiscal"
+                        )
+
+                    VAR StartDate =
+                        IF (
+                            CalendarSelection = "Retail",
+                            MAXX (
+                                FILTER (
+                                    ALL ( 'dim_date' ),
+                                    'dim_date'[date] = SelectedDate
+                                ),
+                                'dim_date'[retail_week_start_date]
+                            ),
+                            MAXX (
+                                FILTER (
+                                    ALL ( 'dim_date' ),
+                                    'dim_date'[date] = SelectedDate
+                                ),
+                                'dim_date'[fiscal_week_start_date]
+                            )
+                        )
+
+                    RETURN
+                        CALCULATE (
+                            SELECTEDMEASURE (),
+                            DATESBETWEEN (
+                                'dim_date'[date],
+                                StartDate,
+                                SelectedDate
+                            )
+                        )
+                ordinal: 1
+
+            calculationItem MTD_PTD =
+                    VAR SelectedDate =
+                        MAX ( 'dim_date'[date] )
+
+                    VAR CalendarSelection =
+                        SELECTEDVALUE (
+                            CalendarType[CalendarType],
+                            "Fiscal"
+                        )
+
+                    VAR StartDate =
+                        IF (
+                            CalendarSelection = "Retail",
+                            MAXX (
+                                FILTER (
+                                    ALL ( 'dim_date' ),
+                                    'dim_date'[date] = SelectedDate
+                                ),
+                                'dim_date'[retail_period_start_date]
+                            ),
+                            MAXX (
+                                FILTER (
+                                    ALL ( 'dim_date' ),
+                                    'dim_date'[date] = SelectedDate
+                                ),
+                                'dim_date'[fiscal_month_start_date]
+                            )
+                        )
+
+                    RETURN
+                        CALCULATE (
+                            SELECTEDMEASURE (),
+                            DATESBETWEEN (
+                                'dim_date'[date],
+                                StartDate,
+                                SelectedDate
+                            )
+                        )
+                ordinal: 2
+
+            calculationItem QTD =
+                    VAR SelectedDate =
+                        MAX ( 'dim_date'[date] )
+
+                    VAR CalendarSelection =
+                        SELECTEDVALUE (
+                            CalendarType[CalendarType],
+                            "Fiscal"
+                        )
+
+                    VAR StartDate =
+                        IF (
+                            CalendarSelection = "Retail",
+                            MAXX (
+                                FILTER (
+                                    ALL ( 'dim_date' ),
+                                    'dim_date'[date] = SelectedDate
+                                ),
+                                'dim_date'[retail_quarter_start_date]
+                            ),
+                            MAXX (
+                                FILTER (
+                                    ALL ( 'dim_date' ),
+                                    'dim_date'[date] = SelectedDate
+                                ),
+                                'dim_date'[fiscal_quarter_start_date]
+                            )
+                        )
+
+                    RETURN
+                        CALCULATE (
+                            SELECTEDMEASURE (),
+                            DATESBETWEEN (
+                                'dim_date'[date],
+                                StartDate,
+                                SelectedDate
+                            )
+                        )
+                ordinal: 3
+
+            calculationItem YTD =
+                    VAR SelectedDate =
+                        MAX ( 'dim_date'[date] )
+
+                    VAR CalendarSelection =
+                        SELECTEDVALUE (
+                            CalendarType[CalendarType],
+                            "Fiscal"
+                        )
+
+                    VAR StartDate =
+                        IF (
+                            CalendarSelection = "Retail",
+                            MAXX (
+                                FILTER (
+                                    ALL ( 'dim_date' ),
+                                    'dim_date'[date] = SelectedDate
+                                ),
+                                'dim_date'[retail_year_start_date]
+                            ),
+                            MAXX (
+                                FILTER (
+                                    ALL ( 'dim_date' ),
+                                    'dim_date'[date] = SelectedDate
+                                ),
+                                'dim_date'[fiscal_year_start_date]
+                            )
+                        )
+
+                    RETURN
+                        CALCULATE (
+                            SELECTEDMEASURE (),
+                            DATESBETWEEN (
+                                'dim_date'[date],
+                                StartDate,
+                                SelectedDate
+                            )
+                        )
+                ordinal: 4
+
+        column TimePeriod
+            dataType: string
+            sourceColumn: Name

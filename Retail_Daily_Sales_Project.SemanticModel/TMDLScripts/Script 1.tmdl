@@ -1,0 +1,59 @@
+createOrReplace
+
+    ref table MeasureTable
+
+        measure StoreSales =
+            SUM ( 'snap_daily_store'[sales] )
+            formatString: "$#,##0;($#,##0);-"
+            displayFolder: StoreMetrics
+
+        measure StoreCOGS =
+            SUM ( 'snap_daily_store'[cost_of_goods_sold] )
+            formatString: "$#,##0;($#,##0);-"
+            displayFolder: StoreMetrics
+
+        measure StoreGrossMargin =
+            [StoreSales] - [StoreCOGS]
+            formatString: "$#,##0;($#,##0);-"
+            displayFolder: StoreMetrics
+
+        measure StoreGrossMarginPct =
+            DIVIDE (
+                [StoreGrossMargin],
+                [StoreSales]
+            )
+            formatString: "0.0%;(0.0%);-"
+            displayFolder: StoreMetrics
+
+        measure StoreTransactions =
+            SUM ( 'snap_daily_store'[transactions] )
+            formatString: "#,##0;(#,##0);-"
+            displayFolder: StoreMetrics
+
+        measure StoreUnitsSold =
+            SUM ( 'snap_daily_store'[units_sold] )
+            formatString: "#,##0.00;(#,##0.00);-"
+            displayFolder: StoreMetrics
+
+        measure StoreDiscounts =
+            SUM ( 'snap_daily_store'[discounts] )
+            formatString: "$#,##0;($#,##0);-"
+            displayFolder: StoreMetrics
+
+        measure StoreMemberSales =
+            SUM ( 'snap_daily_store'[member_sales] )
+            formatString: "$#,##0;($#,##0);-"
+            displayFolder: StoreMetrics\Member
+
+        measure StoreNonMemberSales =
+            SUM ( 'snap_daily_store'[non_member_sales] )
+            formatString: "$#,##0;($#,##0);-"
+            displayFolder: StoreMetrics\Member
+
+        measure StoreMemberSalesPct =
+            DIVIDE (
+                [StoreMemberSales],
+                [StoreSales]
+            )
+            formatString: "0.0%;(0.0%);-"
+            displayFolder: StoreMetrics\Member

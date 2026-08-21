@@ -1,0 +1,858 @@
+table dim_date
+	lineageTag: 4692b44b-9286-4a29-9469-2eccba6c4eb6
+	dataCategory: Time
+
+	column date
+		dataType: dateTime
+		isKey
+		formatString: Long Date
+		lineageTag: b790aaaf-eb5b-4fc2-bac5-c7448a2e8db3
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column day_of_week
+		dataType: int64
+		formatString: 0
+		lineageTag: cff30e41-85cc-4987-b587-fe0b7d27994a
+		summarizeBy: sum
+		sourceColumn: day_of_week
+
+		annotation SummarizationSetBy = Automatic
+
+	column day_of_week_name
+		dataType: string
+		lineageTag: de364c57-0a30-4f4e-bff8-6402b76e31eb
+		summarizeBy: none
+		sourceColumn: day_of_week_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column day_of_week_name_short
+		dataType: string
+		lineageTag: fd18bec0-cf1d-40f9-b9a4-b9a7d121dec5
+		summarizeBy: none
+		sourceColumn: day_of_week_name_short
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_weekend
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 3b571c16-4a37-4ccf-973d-1ba6d22d1f20
+		summarizeBy: none
+		sourceColumn: is_weekend
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_leap_year
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 343062ec-c6f6-4254-8ec7-8433639bedea
+		summarizeBy: none
+		sourceColumn: is_leap_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_leap_day
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 7e13f318-93ef-416d-ac46-fd748d7d9d44
+		summarizeBy: none
+		sourceColumn: is_leap_day
+
+		annotation SummarizationSetBy = Automatic
+
+	column fiscal_day_of_week
+		dataType: int64
+		formatString: 0
+		lineageTag: d9857443-bd76-44c0-98ef-f57c0f2a7a9c
+		summarizeBy: sum
+		sourceColumn: fiscal_day_of_week
+
+		annotation SummarizationSetBy = Automatic
+
+	column fiscal_week
+		dataType: int64
+		formatString: 0
+		lineageTag: 11e8ed9c-f3e5-4313-af6c-80c0f4b9cbcd
+		summarizeBy: sum
+		sourceColumn: fiscal_week
+
+		annotation SummarizationSetBy = Automatic
+
+	column fiscal_week_name
+		dataType: string
+		lineageTag: f042e7c3-82c1-4c6e-8f0a-ba77b4113fa7
+		summarizeBy: none
+		sourceColumn: fiscal_week_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column fiscal_week_name_short
+		dataType: string
+		lineageTag: 4ee37daa-de4b-4632-b49d-f41581d497c4
+		summarizeBy: none
+		sourceColumn: fiscal_week_name_short
+
+		annotation SummarizationSetBy = Automatic
+
+	column fiscal_week_start_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: ea1abe65-75cf-4e97-bf52-868e06d0c178
+		summarizeBy: none
+		sourceColumn: fiscal_week_start_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column fiscal_week_end_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: d822ce63-9709-4dca-af0e-023acb8fe463
+		summarizeBy: none
+		sourceColumn: fiscal_week_end_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column fiscal_day_of_month
+		dataType: int64
+		formatString: 0
+		lineageTag: 204456b1-3239-41a4-a259-dce3cf4f02ab
+		summarizeBy: sum
+		sourceColumn: fiscal_day_of_month
+
+		annotation SummarizationSetBy = Automatic
+
+	column fiscal_week_of_month
+		dataType: int64
+		formatString: 0
+		lineageTag: 37202fbb-7282-480a-a480-37e261b9381e
+		summarizeBy: sum
+		sourceColumn: fiscal_week_of_month
+
+		annotation SummarizationSetBy = Automatic
+
+	column fiscal_month
+		dataType: int64
+		formatString: 0
+		lineageTag: 6c43b9b9-853a-4eaf-95b4-cc77bb657c00
+		summarizeBy: sum
+		sourceColumn: fiscal_month
+
+		annotation SummarizationSetBy = Automatic
+
+	column fiscal_month_name
+		dataType: string
+		lineageTag: d5ede4e7-ed31-4a65-8e8b-51df1f8e05db
+		summarizeBy: none
+		sourceColumn: fiscal_month_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column fiscal_month_name_short
+		dataType: string
+		lineageTag: 92b539d8-9697-42b7-b261-34f8b01a43e1
+		summarizeBy: none
+		sourceColumn: fiscal_month_name_short
+
+		annotation SummarizationSetBy = Automatic
+
+	column fiscal_month_start_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 68855aa7-80d1-4481-ab9e-38605061ac6e
+		summarizeBy: none
+		sourceColumn: fiscal_month_start_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column fiscal_month_end_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 3edae2af-73a1-4229-83e5-a94eb89aebe8
+		summarizeBy: none
+		sourceColumn: fiscal_month_end_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column fiscal_day_of_quarter
+		dataType: int64
+		formatString: 0
+		lineageTag: 2460760d-f3e7-47fa-836b-79c18eff1c69
+		summarizeBy: sum
+		sourceColumn: fiscal_day_of_quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column fiscal_week_of_quarter
+		dataType: int64
+		formatString: 0
+		lineageTag: f5e0b805-1ee0-4a6e-9a84-6392d29067f2
+		summarizeBy: sum
+		sourceColumn: fiscal_week_of_quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column fiscal_month_of_quarter
+		dataType: int64
+		formatString: 0
+		lineageTag: 633ad163-8b4b-439f-9b79-270ae240e53c
+		summarizeBy: sum
+		sourceColumn: fiscal_month_of_quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column fiscal_quarter
+		dataType: int64
+		formatString: 0
+		lineageTag: 7702b4fd-772b-4597-b2b5-e05f2834ff91
+		summarizeBy: sum
+		sourceColumn: fiscal_quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column fiscal_quarter_name
+		dataType: string
+		lineageTag: 75168288-63a1-4852-b67c-e2f15b40f5aa
+		summarizeBy: none
+		sourceColumn: fiscal_quarter_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column fiscal_quarter_name_short
+		dataType: string
+		lineageTag: 9d4ffdba-ed31-4660-a39a-1f2901302993
+		summarizeBy: none
+		sourceColumn: fiscal_quarter_name_short
+
+		annotation SummarizationSetBy = Automatic
+
+	column fiscal_quarter_start_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: f63cb59f-1620-468e-9c3e-aa0d5821f7d4
+		summarizeBy: none
+		sourceColumn: fiscal_quarter_start_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column fiscal_quarter_end_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: e9d11e89-9ea8-427c-90c7-26df316e367e
+		summarizeBy: none
+		sourceColumn: fiscal_quarter_end_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column fiscal_day_of_year
+		dataType: int64
+		formatString: 0
+		lineageTag: 7216b594-bb00-43a4-abdc-f3abaf68b931
+		summarizeBy: sum
+		sourceColumn: fiscal_day_of_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column fiscal_year
+		dataType: int64
+		formatString: 0
+		lineageTag: 3408bb42-2a83-4008-b936-b24ac265126a
+		summarizeBy: sum
+		sourceColumn: fiscal_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column fiscal_year_week
+		dataType: string
+		lineageTag: 547fed8a-24a1-4da0-ad32-ef6230ad5a13
+		summarizeBy: none
+		sourceColumn: fiscal_year_week
+
+		annotation SummarizationSetBy = Automatic
+
+	column fiscal_year_week_integer
+		dataType: int64
+		formatString: 0
+		lineageTag: 559dcbfc-15d2-437a-853c-357ba5e38fc9
+		summarizeBy: sum
+		sourceColumn: fiscal_year_week_integer
+
+		annotation SummarizationSetBy = Automatic
+
+	column fiscal_year_week_day
+		dataType: string
+		lineageTag: 66165b11-5594-4411-b796-356276377fd1
+		summarizeBy: none
+		sourceColumn: fiscal_year_week_day
+
+		annotation SummarizationSetBy = Automatic
+
+	column fiscal_year_week_day_integer
+		dataType: int64
+		formatString: 0
+		lineageTag: 8a59efe1-6917-4c74-ac4e-e5da060da1e6
+		summarizeBy: sum
+		sourceColumn: fiscal_year_week_day_integer
+
+		annotation SummarizationSetBy = Automatic
+
+	column fiscal_year_month
+		dataType: string
+		lineageTag: 80a0088e-2575-4c57-9609-40320f7a0b75
+		summarizeBy: none
+		sourceColumn: fiscal_year_month
+
+		annotation SummarizationSetBy = Automatic
+
+	column fiscal_year_month_integer
+		dataType: int64
+		formatString: 0
+		lineageTag: 339f82b8-fab4-404a-ba67-8e2fdf0012ee
+		summarizeBy: sum
+		sourceColumn: fiscal_year_month_integer
+
+		annotation SummarizationSetBy = Automatic
+
+	column fiscal_year_month_sequence
+		dataType: int64
+		formatString: 0
+		lineageTag: 3e14fa3f-0cb8-4e32-a383-8e86c51b872a
+		summarizeBy: sum
+		sourceColumn: fiscal_year_month_sequence
+
+		annotation SummarizationSetBy = Automatic
+
+	column fiscal_year_month_week
+		dataType: string
+		lineageTag: 764e3a8d-ca4d-4ad5-8b03-876154352382
+		summarizeBy: none
+		sourceColumn: fiscal_year_month_week
+
+		annotation SummarizationSetBy = Automatic
+
+	column fiscal_year_month_week_integer
+		dataType: int64
+		formatString: 0
+		lineageTag: d5759314-abf8-40a9-b9df-828897f1677e
+		summarizeBy: sum
+		sourceColumn: fiscal_year_month_week_integer
+
+		annotation SummarizationSetBy = Automatic
+
+	column fiscal_year_quarter
+		dataType: string
+		lineageTag: 75415e9f-6926-48ea-ab1b-bc733a562f90
+		summarizeBy: none
+		sourceColumn: fiscal_year_quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column fiscal_year_quarter_integer
+		dataType: int64
+		formatString: 0
+		lineageTag: 8d32dc39-132d-4b97-b52a-4350504a7bbd
+		summarizeBy: sum
+		sourceColumn: fiscal_year_quarter_integer
+
+		annotation SummarizationSetBy = Automatic
+
+	column fiscal_year_start_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 316c320f-593b-4c50-9a5d-919fa40d831f
+		summarizeBy: none
+		sourceColumn: fiscal_year_start_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column fiscal_year_end_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: f9b153c2-fad0-4ed4-b5e2-ffa87da59749
+		summarizeBy: none
+		sourceColumn: fiscal_year_end_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column retail_week
+		dataType: int64
+		formatString: 0
+		lineageTag: e39141a6-a3b9-4c53-8a8f-e8a2b0052ae9
+		summarizeBy: sum
+		sourceColumn: retail_week
+
+		annotation SummarizationSetBy = Automatic
+
+	column retail_week_name
+		dataType: string
+		lineageTag: 464ae063-008a-4d54-96c7-e36436c7fca9
+		summarizeBy: none
+		sourceColumn: retail_week_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column retail_week_name_short
+		dataType: string
+		lineageTag: f78d5a38-8cac-4767-9c97-e72777f06ba4
+		summarizeBy: none
+		sourceColumn: retail_week_name_short
+
+		annotation SummarizationSetBy = Automatic
+
+	column retail_week_start_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: ae481b8f-5e75-495e-bab2-266cc05fbd2c
+		summarizeBy: none
+		sourceColumn: retail_week_start_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column retail_week_end_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 3e01177b-0336-4001-ad6d-e1a3161f6c29
+		summarizeBy: none
+		sourceColumn: retail_week_end_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column is_53_week_retail_year
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: bf7e1c48-7b5d-4652-89c5-cf074951258c
+		summarizeBy: none
+		sourceColumn: is_53_week_retail_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_53rd_retail_week
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: b498c89f-ccf4-47b5-9d47-95ab5caa014a
+		summarizeBy: none
+		sourceColumn: is_53rd_retail_week
+
+		annotation SummarizationSetBy = Automatic
+
+	column retail_day_of_period
+		dataType: int64
+		formatString: 0
+		lineageTag: f38d7814-54e3-4538-8bd3-dfad59a13ddd
+		summarizeBy: sum
+		sourceColumn: retail_day_of_period
+
+		annotation SummarizationSetBy = Automatic
+
+	column retail_week_of_period
+		dataType: int64
+		formatString: 0
+		lineageTag: f624b8e6-a270-4521-a22a-d7355b2ea5f6
+		summarizeBy: sum
+		sourceColumn: retail_week_of_period
+
+		annotation SummarizationSetBy = Automatic
+
+	column retail_period
+		dataType: int64
+		formatString: 0
+		lineageTag: f32c4f68-b8a9-4cff-ac2f-e4226ba4f759
+		summarizeBy: sum
+		sourceColumn: retail_period
+
+		annotation SummarizationSetBy = Automatic
+
+	column retail_period_name
+		dataType: string
+		lineageTag: bc8f660f-f590-4eab-af26-74663952c3de
+		summarizeBy: none
+		sourceColumn: retail_period_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column retail_period_name_short
+		dataType: string
+		lineageTag: 3b8c1b73-3037-4927-a1fa-bdc428247af3
+		summarizeBy: none
+		sourceColumn: retail_period_name_short
+
+		annotation SummarizationSetBy = Automatic
+
+	column retail_period_start_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: e5e45117-573f-4830-b599-3279a2f277ff
+		summarizeBy: none
+		sourceColumn: retail_period_start_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column retail_period_end_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 82fb4d4c-3186-4aee-8c80-a576f18587d5
+		summarizeBy: none
+		sourceColumn: retail_period_end_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column retail_day_of_quarter
+		dataType: int64
+		formatString: 0
+		lineageTag: 88f8ad78-7c99-45d7-816e-dff567f2740e
+		summarizeBy: sum
+		sourceColumn: retail_day_of_quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column retail_week_of_quarter
+		dataType: int64
+		formatString: 0
+		lineageTag: 7cacd4c2-818f-483e-8dda-1e1c2733462f
+		summarizeBy: sum
+		sourceColumn: retail_week_of_quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column retail_period_of_quarter
+		dataType: int64
+		formatString: 0
+		lineageTag: 2b84a6ec-0f86-4301-951e-0c758a021907
+		summarizeBy: sum
+		sourceColumn: retail_period_of_quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column retail_quarter
+		dataType: int64
+		formatString: 0
+		lineageTag: 68d9c239-ac23-4875-81f9-a1033be55ca9
+		summarizeBy: sum
+		sourceColumn: retail_quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column retail_quarter_name
+		dataType: string
+		lineageTag: cc66af8a-ebf4-456c-8ab5-d1c9ec7fd015
+		summarizeBy: none
+		sourceColumn: retail_quarter_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column retail_quarter_name_short
+		dataType: string
+		lineageTag: 1d2128f4-52c7-4fe3-8e19-0eecd5da2f7e
+		summarizeBy: none
+		sourceColumn: retail_quarter_name_short
+
+		annotation SummarizationSetBy = Automatic
+
+	column retail_quarter_start_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 974bc29e-e7d5-4ee7-a30b-95647882daf6
+		summarizeBy: none
+		sourceColumn: retail_quarter_start_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column retail_quarter_end_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: b1c9bfef-48ee-4eed-979c-7db2223686a5
+		summarizeBy: none
+		sourceColumn: retail_quarter_end_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column retail_day_of_year
+		dataType: int64
+		formatString: 0
+		lineageTag: 0fb300f3-2b27-4d28-b7f8-27a82bd43815
+		summarizeBy: sum
+		sourceColumn: retail_day_of_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column retail_year
+		dataType: int64
+		formatString: 0
+		lineageTag: b4a822f1-ec0c-4701-9086-e998efcbcd23
+		summarizeBy: sum
+		sourceColumn: retail_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column retail_year_week
+		dataType: string
+		lineageTag: a0ad86e2-2e31-4fbf-97a0-87f652fb31a9
+		summarizeBy: none
+		sourceColumn: retail_year_week
+
+		annotation SummarizationSetBy = Automatic
+
+	column retail_year_week_integer
+		dataType: int64
+		formatString: 0
+		lineageTag: 392b96a8-db05-4016-a128-3137c1add50d
+		summarizeBy: sum
+		sourceColumn: retail_year_week_integer
+
+		annotation SummarizationSetBy = Automatic
+
+	column retail_year_week_sequence
+		dataType: int64
+		formatString: 0
+		lineageTag: 8eb06696-eaa2-4cd6-a74e-2a42937ddacd
+		summarizeBy: sum
+		sourceColumn: retail_year_week_sequence
+
+		annotation SummarizationSetBy = Automatic
+
+	column retail_year_week_day
+		dataType: string
+		lineageTag: f28665a1-a3cd-4daf-a5f2-503a47f8b268
+		summarizeBy: none
+		sourceColumn: retail_year_week_day
+
+		annotation SummarizationSetBy = Automatic
+
+	column retail_year_week_day_integer
+		dataType: int64
+		formatString: 0
+		lineageTag: 0bef3daa-3c41-44d8-8454-d7f40179985a
+		summarizeBy: sum
+		sourceColumn: retail_year_week_day_integer
+
+		annotation SummarizationSetBy = Automatic
+
+	column retail_year_week_day_sequence
+		dataType: int64
+		formatString: 0
+		lineageTag: e3f142c0-2b0c-4584-9995-9eeef1c7e3ad
+		summarizeBy: sum
+		sourceColumn: retail_year_week_day_sequence
+
+		annotation SummarizationSetBy = Automatic
+
+	column retail_year_period
+		dataType: string
+		lineageTag: 19a71f49-6b01-44c5-8c1a-2566feeb21ac
+		summarizeBy: none
+		sourceColumn: retail_year_period
+
+		annotation SummarizationSetBy = Automatic
+
+	column retail_year_period_integer
+		dataType: int64
+		formatString: 0
+		lineageTag: 97496e88-62de-404b-af8f-b4793bf71c56
+		summarizeBy: sum
+		sourceColumn: retail_year_period_integer
+
+		annotation SummarizationSetBy = Automatic
+
+	column retail_year_period_week
+		dataType: string
+		lineageTag: 39187b58-df35-4e3b-a4ce-39543d8e80e9
+		summarizeBy: none
+		sourceColumn: retail_year_period_week
+
+		annotation SummarizationSetBy = Automatic
+
+	column retail_year_period_week_integer
+		dataType: int64
+		formatString: 0
+		lineageTag: 2ec9b810-8b53-4d5b-8aa0-82295ae94077
+		summarizeBy: sum
+		sourceColumn: retail_year_period_week_integer
+
+		annotation SummarizationSetBy = Automatic
+
+	column retail_year_quarter
+		dataType: string
+		lineageTag: 656add3e-7b2f-4da9-a5c6-c8f40b33ceb2
+		summarizeBy: none
+		sourceColumn: retail_year_quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column retail_year_quarter_integer
+		dataType: int64
+		formatString: 0
+		lineageTag: fd60a4ee-6446-47db-9880-e2c48209d618
+		summarizeBy: sum
+		sourceColumn: retail_year_quarter_integer
+
+		annotation SummarizationSetBy = Automatic
+
+	column retail_year_start_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 6466e1a3-7ed6-4f27-a6cf-2e22efbe96c7
+		summarizeBy: none
+		sourceColumn: retail_year_start_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column retail_year_end_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 73f46630-08ca-463d-9c1f-eb1d33ee194c
+		summarizeBy: none
+		sourceColumn: retail_year_end_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column is_federal_holiday
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 1b36b58d-325d-442f-ba81-fa5c4ecca560
+		summarizeBy: none
+		sourceColumn: is_federal_holiday
+
+		annotation SummarizationSetBy = Automatic
+
+	column federal_holiday_name
+		dataType: string
+		lineageTag: e2fedba9-ce34-4a83-925d-5f0948f6a193
+		summarizeBy: none
+		sourceColumn: federal_holiday_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_public_holiday_ab
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: c57f4622-df79-4ffc-9fee-148b8edb433f
+		summarizeBy: none
+		sourceColumn: is_public_holiday_ab
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_public_holiday_bc
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 1cc63b7b-2208-4552-bdd1-b01708c053db
+		summarizeBy: none
+		sourceColumn: is_public_holiday_bc
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_public_holiday_mb
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 9e5daf70-1f11-4ad2-9251-ee368d9acc03
+		summarizeBy: none
+		sourceColumn: is_public_holiday_mb
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_public_holiday_on
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 95d6a595-aaae-4f6d-8308-106fae50a149
+		summarizeBy: none
+		sourceColumn: is_public_holiday_on
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_public_holiday_sk
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 91ef10b5-7c13-4870-9de0-3cb3f0b23184
+		summarizeBy: none
+		sourceColumn: is_public_holiday_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column holiday_name_ab
+		dataType: string
+		lineageTag: 92dd0ce0-6cdb-4243-812e-2dc4f953a6b2
+		summarizeBy: none
+		sourceColumn: holiday_name_ab
+
+		annotation SummarizationSetBy = Automatic
+
+	column holiday_name_bc
+		dataType: string
+		lineageTag: a3cc23cb-c79d-4614-a1f0-1e904e800963
+		summarizeBy: none
+		sourceColumn: holiday_name_bc
+
+		annotation SummarizationSetBy = Automatic
+
+	column holiday_name_mb
+		dataType: string
+		lineageTag: 314a4812-7b9f-4709-8b83-27f7a21bb163
+		summarizeBy: none
+		sourceColumn: holiday_name_mb
+
+		annotation SummarizationSetBy = Automatic
+
+	column holiday_name_on
+		dataType: string
+		lineageTag: 5d74282d-1e60-4560-9b26-2c80685f08d1
+		summarizeBy: none
+		sourceColumn: holiday_name_on
+
+		annotation SummarizationSetBy = Automatic
+
+	column holiday_name_sk
+		dataType: string
+		lineageTag: e1c0dd81-dd69-4831-b246-cf8625547a6f
+		summarizeBy: none
+		sourceColumn: holiday_name_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_date = m
+		mode: dual
+		source =
+				let
+				    Source = Sql.Databases("ruvhxnnahkrefexpuevnfsrhbq-kma5hthqo2dulfn5zcxn5hboji.datawarehouse.fabric.microsoft.com"),
+				    global_retail_bi = Source{[Name="global_retail_bi"]}[Data],
+				    dbo_dim_date = global_retail_bi{[Schema="dbo",Item="dim_date"]}[Data]
+				in
+				    dbo_dim_date
+
+	annotation PBI_ResultType = Table
+

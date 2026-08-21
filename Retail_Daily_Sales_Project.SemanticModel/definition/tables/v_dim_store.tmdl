@@ -1,0 +1,172 @@
+table v_dim_store
+	lineageTag: 5fc200e8-876c-41b2-a5a8-8d7618ad180d
+
+	column legal_entity
+		dataType: string
+		lineageTag: 069be2a8-747b-406f-b0b8-b16759b7a8e9
+		summarizeBy: none
+		sourceColumn: legal_entity
+
+		annotation SummarizationSetBy = Automatic
+
+	column retail_segment
+		dataType: string
+		lineageTag: 41bdc5dd-2a07-4302-a115-51e78ef8c4b8
+		summarizeBy: none
+		sourceColumn: retail_segment
+
+		annotation SummarizationSetBy = Automatic
+
+	column store_number
+		dataType: string
+		lineageTag: b686f030-c2b7-4d2a-99d5-c669e09b2712
+		summarizeBy: none
+		sourceColumn: store_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column store_name
+		dataType: string
+		lineageTag: 27626e4f-ae19-4329-9754-3ac990e9534f
+		summarizeBy: none
+		sourceColumn: store_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column banner
+		dataType: string
+		lineageTag: 1cc30de3-4afa-4c09-a101-004ac3a3ddea
+		summarizeBy: none
+		sourceColumn: banner
+
+		annotation SummarizationSetBy = Automatic
+
+	column address
+		dataType: string
+		lineageTag: e9dcf87e-a7a1-434a-a9ef-2dfefc92859a
+		summarizeBy: none
+		sourceColumn: address
+
+		annotation SummarizationSetBy = Automatic
+
+	column city
+		dataType: string
+		lineageTag: e9bd1de1-5a9f-4de4-9534-b58e8c0468b4
+		summarizeBy: none
+		sourceColumn: city
+
+		annotation SummarizationSetBy = Automatic
+
+	column province
+		dataType: string
+		lineageTag: a783627e-5e9f-4286-9e89-f2ec2d7be59b
+		summarizeBy: none
+		sourceColumn: province
+
+		annotation SummarizationSetBy = Automatic
+
+	column postal_code
+		dataType: string
+		lineageTag: e37c5f36-38fa-4abb-b715-d8ddf2192244
+		summarizeBy: none
+		sourceColumn: postal_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_warehouse
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 079b731d-c7f2-4a3f-a2c7-4c2da48f034e
+		summarizeBy: none
+		sourceColumn: is_warehouse
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_closed
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: a237970d-cc97-42c3-857f-2754d312bc28
+		summarizeBy: none
+		sourceColumn: is_closed
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_loyalty_eligible
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 47d95607-871b-4a0d-bdf6-8c6ec85c4ecd
+		summarizeBy: none
+		sourceColumn: is_loyalty_eligible
+
+		annotation SummarizationSetBy = Automatic
+
+	column liquor_area
+		dataType: int64
+		formatString: 0
+		lineageTag: 8c612755-0681-4c00-b0c9-c08e3963410d
+		summarizeBy: sum
+		sourceColumn: liquor_area
+
+		annotation SummarizationSetBy = Automatic
+
+	column liquor_region
+		dataType: int64
+		formatString: 0
+		lineageTag: aad3d14b-cc17-4cfa-bdcb-9049911758df
+		summarizeBy: sum
+		sourceColumn: liquor_region
+
+		annotation SummarizationSetBy = Automatic
+
+	column banner_group
+		dataType: string
+		lineageTag: 82f1a28d-28e4-4ada-ac54-6f37efc96c33
+		summarizeBy: none
+		sourceColumn: banner_group
+		sortByColumn: banner_sort
+
+		annotation SummarizationSetBy = Automatic
+
+	column banner_sort
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: b135af90-cc11-418f-9e2a-0e9a6400081b
+		summarizeBy: none
+		sourceColumn: banner_sort
+
+		annotation SummarizationSetBy = Automatic
+
+	column province_group
+		dataType: string
+		lineageTag: 796889eb-1913-4f1d-97c6-2c8bd1f5a03d
+		summarizeBy: none
+		sourceColumn: province_group
+		sortByColumn: province_sort
+
+		annotation SummarizationSetBy = Automatic
+
+	column province_sort
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 2faec2be-d111-4974-a7c3-ad6c7fbd96aa
+		summarizeBy: none
+		sourceColumn: province_sort
+
+		annotation SummarizationSetBy = Automatic
+
+	partition v_dim_store = m
+		mode: dual
+		source =
+				let
+				    Source = Sql.Databases("ruvhxnnahkrefexpuevnfsrhbq-kma5hthqo2dulfn5zcxn5hboji.datawarehouse.fabric.microsoft.com"),
+				    global_retail_bi = Source{[Name="global_retail_bi"]}[Data],
+				    dbo_v_dim_store = global_retail_bi{[Schema="dbo",Item="v_dim_store_reporting"]}[Data]
+				in
+				    dbo_v_dim_store
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

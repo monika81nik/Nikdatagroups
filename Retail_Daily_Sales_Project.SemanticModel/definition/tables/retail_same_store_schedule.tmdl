@@ -1,0 +1,54 @@
+table retail_same_store_schedule
+	lineageTag: 10c89218-48b5-4bd3-9d44-394c102d6669
+
+	column retail_year
+		dataType: int64
+		formatString: 0
+		sourceProviderType: smallint
+		lineageTag: db29c5a9-c83a-448c-94be-e0e985eeffbe
+		summarizeBy: sum
+		sourceColumn: retail_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column retail_week
+		dataType: int64
+		formatString: 0
+		sourceProviderType: smallint
+		lineageTag: 3efaaee7-67dd-425f-817b-01f76b12c2c5
+		summarizeBy: sum
+		sourceColumn: retail_week
+
+		annotation SummarizationSetBy = Automatic
+
+	column retail_year_week_integer
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: bca7642a-cbac-4755-9e26-44f75ab5a0be
+		summarizeBy: sum
+		sourceColumn: retail_year_week_integer
+
+		annotation SummarizationSetBy = Automatic
+
+	column store_number
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 4782a1e5-2c6d-41b2-be30-988690a4c642
+		summarizeBy: none
+		sourceColumn: store_number
+
+		annotation SummarizationSetBy = Automatic
+
+	partition retail_same_store_schedule = m
+		mode: dual
+		source =
+				let
+				    Source = Sql.Databases("ruvhxnnahkrefexpuevnfsrhbq-kma5hthqo2dulfn5zcxn5hboji.datawarehouse.fabric.microsoft.com"),
+				    global_retail_bi = Source{[Name="global_retail_bi"]}[Data],
+				    dbo_retail_same_store_schedule = global_retail_bi{[Schema="dbo",Item="retail_same_store_schedule"]}[Data]
+				in
+				    dbo_retail_same_store_schedule
+
+	annotation PBI_ResultType = Table
+

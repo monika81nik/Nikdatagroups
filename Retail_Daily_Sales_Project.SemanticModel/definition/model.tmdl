@@ -1,0 +1,31 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: en-CA
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["v_dim_store","dim_date","dim_company","fiscal_same_store_schedule","retail_same_store_schedule","v_fact_daily_product_reporting","snap_daily_store"]
+
+annotation PBI_ProTooling = ["TMDLView_Desktop","DaxQueryView_Desktop","DevMode"]
+
+ref table v_dim_store
+ref table dim_date
+ref table dim_company
+ref table fiscal_same_store_schedule
+ref table retail_same_store_schedule
+ref table CalendarType
+ref table TimePeriod
+ref table Comparison
+ref table StoreBasis
+ref table v_fact_daily_product_reporting
+ref table MeasureTable
+ref table snap_daily_store
+
+ref cultureInfo en-US
+

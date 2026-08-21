@@ -1,0 +1,30 @@
+EVALUATE
+CALCULATETABLE (
+    SUMMARIZECOLUMNS (
+        'v_dim_store'[retail_segment],
+        "StoreSales", [StoreSales],
+        "StoreCOGS", [StoreCOGS],
+        "StoreGrossMargin", [StoreGrossMargin],
+        "StoreGrossMarginPct", [StoreGrossMarginPct]
+    ),
+    TREATAS (
+        { DATE ( 2026, 7, 24 ) },
+        'dim_date'[date]
+    ),
+    TREATAS (
+        { "Retail" },
+        CalendarType[CalendarType]
+    ),
+    TREATAS (
+        { "Actual" },
+        TimePeriod[TimePeriod]
+    ),
+    TREATAS (
+        { "Actual" },
+        Comparison[Comparison]
+    ),
+    TREATAS (
+        { "AllStores" },
+        StoreBasis[StoreBasisName]
+    )
+)

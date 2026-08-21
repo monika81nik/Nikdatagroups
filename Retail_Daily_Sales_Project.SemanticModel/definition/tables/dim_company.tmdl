@@ -1,0 +1,39 @@
+table dim_company
+	lineageTag: f37ea33e-2e5d-4caa-b427-a63b5d8edd88
+
+	column legal_entity
+		dataType: string
+		lineageTag: a75f992e-392d-4517-831b-46dbbdafe4e6
+		summarizeBy: none
+		sourceColumn: legal_entity
+
+		annotation SummarizationSetBy = Automatic
+
+	column company_name
+		dataType: string
+		lineageTag: d2fff3f0-da1e-4778-9b6e-789bd9d797f6
+		summarizeBy: none
+		sourceColumn: company_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column retail_segment
+		dataType: string
+		lineageTag: 5e6cadb6-310b-4e2b-92a3-4b867632bccd
+		summarizeBy: none
+		sourceColumn: retail_segment
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_company = m
+		mode: dual
+		source =
+				let
+				    Source = Sql.Databases("ruvhxnnahkrefexpuevnfsrhbq-kma5hthqo2dulfn5zcxn5hboji.datawarehouse.fabric.microsoft.com"),
+				    global_retail_bi = Source{[Name="global_retail_bi"]}[Data],
+				    dbo_dim_company = global_retail_bi{[Schema="dbo",Item="dim_company"]}[Data]
+				in
+				    dbo_dim_company
+
+	annotation PBI_ResultType = Table
+

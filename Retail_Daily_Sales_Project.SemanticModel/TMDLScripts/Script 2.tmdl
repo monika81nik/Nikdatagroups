@@ -1,0 +1,44 @@
+createOrReplace
+
+    ref table MeasureTable
+
+
+        measure TotalCOGS =
+                SUM (
+                    'v_fact_daily_product_reporting'[cost_of_goods_sold]
+                )
+            formatString: "$#,##0;($#,##0);-"
+            displayFolder: "DailySales\Base"
+
+        measure TotalGrossMargin =
+                [TotalSales] - [TotalCOGS]
+            formatString: "$#,##0;($#,##0);-"
+            displayFolder: "DailySales\Base"
+
+        measure TotalGrossMarginPct =
+                DIVIDE (
+                    [TotalGrossMargin],
+                    [TotalSales]
+                )
+            formatString: "0.0%;(0.0%);-"
+            displayFolder: "DailySales\Base"
+
+        measure ProductSales =
+                [TotalSales]
+            formatString: "$#,##0;($#,##0);-"
+            displayFolder: "DailySales\Product"
+
+        measure ProductCOGS =
+                [TotalCOGS]
+            formatString: "$#,##0;($#,##0);-"
+            displayFolder: "DailySales\Product"
+
+        measure ProductGrossMargin =
+                [TotalGrossMargin]
+            formatString: "$#,##0;($#,##0);-"
+            displayFolder: "DailySales\Product"
+
+        measure ProductGrossMarginPct =
+                [TotalGrossMarginPct]
+            formatString: "0.0%;(0.0%);-"
+            displayFolder: "DailySales\Product"

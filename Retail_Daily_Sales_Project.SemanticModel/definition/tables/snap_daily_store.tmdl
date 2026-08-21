@@ -1,0 +1,394 @@
+table snap_daily_store
+	lineageTag: 7c957b55-5605-4460-84a7-6732eab39a1e
+
+	column partition
+		dataType: int64
+		isHidden
+		formatString: 0
+		sourceProviderType: smallint
+		lineageTag: 692f0d0e-76cb-4cf4-b819-0dc2fa398007
+		summarizeBy: none
+		sourceColumn: partition
+
+		annotation SummarizationSetBy = Automatic
+
+	column date
+		dataType: dateTime
+		isHidden
+		formatString: Long Date
+		sourceProviderType: date
+		lineageTag: 9f348092-8684-4ab3-b159-600e263ab568
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column legal_entity
+		dataType: string
+		isHidden
+		sourceProviderType: varchar(8000)
+		lineageTag: faab857e-edde-4a17-ba20-e32555f30cd5
+		summarizeBy: none
+		sourceColumn: legal_entity
+
+		annotation SummarizationSetBy = Automatic
+
+	column store_number
+		dataType: string
+		isHidden
+		sourceProviderType: varchar(8000)
+		lineageTag: 07a98611-cb29-4c5f-b10b-74a8d8656f7b
+		summarizeBy: none
+		sourceColumn: store_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_store_key
+		dataType: string
+		isHidden
+		sourceProviderType: varchar(8000)
+		lineageTag: 1c9b17b9-3676-4b78-a718-406a32c8355e
+		summarizeBy: none
+		sourceColumn: date_store_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column start_of_day_quantity
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: ccd105f3-5892-4cd9-8ef0-5af15d62c729
+		summarizeBy: sum
+		sourceColumn: start_of_day_quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column start_of_day_value
+		dataType: double
+		sourceProviderType: decimal(18, 2)
+		lineageTag: d8a0c1df-1cb0-4c7d-8e4d-3fef2e19325f
+		summarizeBy: sum
+		sourceColumn: start_of_day_value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column end_of_day_quantity
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 32d41f47-adc1-4319-ba27-5c6b83c48a98
+		summarizeBy: sum
+		sourceColumn: end_of_day_quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column end_of_day_value
+		dataType: double
+		sourceProviderType: decimal(18, 2)
+		lineageTag: 13807dcb-aa5b-482c-acd0-e8bd84ede562
+		summarizeBy: sum
+		sourceColumn: end_of_day_value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column is_open
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		sourceProviderType: bit
+		lineageTag: f3b2eb01-dee3-4dcb-bab6-2fdc8e3c2968
+		summarizeBy: none
+		sourceColumn: is_open
+
+		annotation SummarizationSetBy = Automatic
+
+	column transactions
+		dataType: int64
+		formatString: 0
+		sourceProviderType: smallint
+		lineageTag: a6f215a8-6823-4702-a643-d9d5de8ebc3f
+		summarizeBy: sum
+		sourceColumn: transactions
+
+		annotation SummarizationSetBy = Automatic
+
+	column units_sold
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 453e08cb-1456-4121-9160-f335e1498ea0
+		summarizeBy: sum
+		sourceColumn: units_sold
+
+		annotation SummarizationSetBy = Automatic
+
+	column discounts
+		dataType: double
+		sourceProviderType: decimal(9, 2)
+		lineageTag: e672414d-b5c8-4ef3-9740-94273039bf40
+		summarizeBy: sum
+		sourceColumn: discounts
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column sales
+		dataType: double
+		sourceProviderType: decimal(9, 2)
+		lineageTag: 2798fc92-f8ca-430d-9635-a5030f1ed2c7
+		summarizeBy: sum
+		sourceColumn: sales
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column cost_of_goods_sold
+		dataType: double
+		sourceProviderType: decimal(9, 2)
+		lineageTag: 1ed4c85d-b0ba-4b36-bbd0-eaa19c452dbf
+		summarizeBy: sum
+		sourceColumn: cost_of_goods_sold
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column member_transactions
+		dataType: int64
+		formatString: 0
+		sourceProviderType: smallint
+		lineageTag: 8e93b248-7909-4512-8fba-351f0c3a9cae
+		summarizeBy: sum
+		sourceColumn: member_transactions
+
+		annotation SummarizationSetBy = Automatic
+
+	column member_units_sold
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 1a4419df-3020-42e1-83a9-42eed442f2f8
+		summarizeBy: sum
+		sourceColumn: member_units_sold
+
+		annotation SummarizationSetBy = Automatic
+
+	column member_discounts
+		dataType: double
+		sourceProviderType: decimal(9, 2)
+		lineageTag: a6907ebb-ffb3-4258-97eb-651d25efb25f
+		summarizeBy: sum
+		sourceColumn: member_discounts
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column member_sales
+		dataType: double
+		sourceProviderType: decimal(9, 2)
+		lineageTag: 0aba4c9a-1d94-48aa-83de-a7b342161714
+		summarizeBy: sum
+		sourceColumn: member_sales
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column member_cost_of_goods_sold
+		dataType: double
+		sourceProviderType: decimal(9, 2)
+		lineageTag: 1639e0c2-1149-4957-98d2-6133610f5813
+		summarizeBy: sum
+		sourceColumn: member_cost_of_goods_sold
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column member_redemptions
+		dataType: double
+		sourceProviderType: decimal(9, 2)
+		lineageTag: 071fe355-262c-4317-a350-dbe5b43dee1f
+		summarizeBy: sum
+		sourceColumn: member_redemptions
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column non_member_transactions
+		dataType: int64
+		formatString: 0
+		sourceProviderType: smallint
+		lineageTag: e1f26cf4-6670-4d02-96ed-d88896dfeead
+		summarizeBy: sum
+		sourceColumn: non_member_transactions
+
+		annotation SummarizationSetBy = Automatic
+
+	column non_member_units_sold
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 03de3f29-c141-4bc2-8e4c-cdbefe119e53
+		summarizeBy: sum
+		sourceColumn: non_member_units_sold
+
+		annotation SummarizationSetBy = Automatic
+
+	column non_member_discounts
+		dataType: double
+		sourceProviderType: decimal(9, 2)
+		lineageTag: d3424753-63c6-4bd4-be65-4bf1022104c2
+		summarizeBy: sum
+		sourceColumn: non_member_discounts
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column non_member_sales
+		dataType: double
+		sourceProviderType: decimal(9, 2)
+		lineageTag: e61db17c-f7b7-4e0f-9951-08790a6bc407
+		summarizeBy: sum
+		sourceColumn: non_member_sales
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column non_member_cost_of_goods_sold
+		dataType: double
+		sourceProviderType: decimal(9, 2)
+		lineageTag: 7de43adf-9375-4918-aa03-4202e87fa894
+		summarizeBy: sum
+		sourceColumn: non_member_cost_of_goods_sold
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column aging_quantity_0_30_days
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: c2b61173-73ee-45c0-bdda-a714646354e4
+		summarizeBy: sum
+		sourceColumn: aging_quantity_0_30_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column aging_value_0_30_days
+		dataType: double
+		sourceProviderType: decimal(18, 2)
+		lineageTag: b1dace14-39df-419d-953a-1fa388058520
+		summarizeBy: sum
+		sourceColumn: aging_value_0_30_days
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column aging_quantity_31_60_days
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 263a3a48-75c0-42a9-ad9b-03daf32ecdd0
+		summarizeBy: sum
+		sourceColumn: aging_quantity_31_60_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column aging_value_31_60_days
+		dataType: double
+		sourceProviderType: decimal(9, 2)
+		lineageTag: 3a8c0846-02c0-49a5-8c5c-cc6f596bdb3c
+		summarizeBy: sum
+		sourceColumn: aging_value_31_60_days
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column aging_quantity_61_120_days
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 55d5b916-957b-4be9-8234-964dc75efe7d
+		summarizeBy: sum
+		sourceColumn: aging_quantity_61_120_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column aging_value_61_120_days
+		dataType: double
+		sourceProviderType: decimal(9, 2)
+		lineageTag: a290109c-8326-42be-916c-210f56d299e5
+		summarizeBy: sum
+		sourceColumn: aging_value_61_120_days
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column aging_quantity_121_180_days
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: feaf0b12-be9c-4cd7-8b28-78ecefd389af
+		summarizeBy: sum
+		sourceColumn: aging_quantity_121_180_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column aging_value_121_180_days
+		dataType: double
+		sourceProviderType: decimal(9, 2)
+		lineageTag: 81681b3e-6c66-498a-94cc-bea7244d551d
+		summarizeBy: sum
+		sourceColumn: aging_value_121_180_days
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column aging_quantity_over_180_days
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: d941abae-b84c-4b1e-b679-c2f1b20e2a82
+		summarizeBy: sum
+		sourceColumn: aging_quantity_over_180_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column aging_value_over_180_days
+		dataType: double
+		sourceProviderType: decimal(9, 2)
+		lineageTag: 8ba44f32-434e-4c76-ab97-b26e5bde1252
+		summarizeBy: sum
+		sourceColumn: aging_value_over_180_days
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition snap_daily_store = m
+		mode: directQuery
+		source =
+				let
+				    Source = Sql.Databases("ruvhxnnahkrefexpuevnfsrhbq-kma5hthqo2dulfn5zcxn5hboji.datawarehouse.fabric.microsoft.com"),
+				    global_retail_bi = Source{[Name="global_retail_bi"]}[Data],
+				    dbo_snap_daily_store = global_retail_bi{[Schema="dbo",Item="snap_daily_store"]}[Data]
+				in
+				    dbo_snap_daily_store
+

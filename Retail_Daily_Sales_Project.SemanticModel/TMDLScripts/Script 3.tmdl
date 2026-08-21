@@ -1,0 +1,18 @@
+createOrReplace
+
+    table 'CalendarType'
+
+        calculationGroup
+            precedence: 10
+
+            calculationItem Fiscal =
+                    SELECTEDMEASURE ()
+                ordinal: 0
+
+            calculationItem Retail =
+                    SELECTEDMEASURE ()
+                ordinal: 1
+
+        column 'CalendarType'
+            dataType: string
+            sourceColumn: Name

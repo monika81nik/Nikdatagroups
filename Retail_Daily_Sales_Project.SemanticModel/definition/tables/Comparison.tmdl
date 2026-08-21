@@ -1,0 +1,127 @@
+table Comparison
+	lineageTag: 65c511ec-3723-4366-a638-b423c8d47216
+
+	calculationGroup
+		precedence: 30
+
+		calculationItem Actual = SELECTEDMEASURE ()
+			ordinal: 0
+
+		calculationItem PY =
+				VAR CalendarSelection =
+				    SELECTEDVALUE (
+				        CalendarType[CalendarType],
+				        "Fiscal"
+				    )
+				
+				VAR PriorFiscalDays =
+				    SELECTCOLUMNS (
+				        VALUES (
+				            'dim_date'[fiscal_year_week_day_integer]
+				        ),
+				        "PriorDayKey",
+				        'dim_date'[fiscal_year_week_day_integer] - 1000
+				    )
+				
+				VAR PriorRetailDays =
+				    SELECTCOLUMNS (
+				        FILTER (
+				            VALUES (
+				                'dim_date'[retail_year_week_day_integer]
+				            ),
+				            NOT ISBLANK (
+				                'dim_date'[retail_year_week_day_integer]
+				            )
+				        ),
+				        "PriorDayKey",
+				        'dim_date'[retail_year_week_day_integer] - 1000
+				    )
+				
+				RETURN
+				    IF (
+				        CalendarSelection = "Retail",
+				        CALCULATE (
+				            SELECTEDMEASURE (),
+				            REMOVEFILTERS ( 'dim_date' ),
+				            TREATAS (
+				                PriorRetailDays,
+				                'dim_date'[retail_year_week_day_integer]
+				            )
+				        ),
+				        CALCULATE (
+				            SELECTEDMEASURE (),
+				            REMOVEFILTERS ( 'dim_date' ),
+				            TREATAS (
+				                PriorFiscalDays,
+				                'dim_date'[fiscal_year_week_day_integer]
+				            )
+				        )
+				    )
+			ordinal: 1
+
+		calculationItem DeltaPct =
+				VAR CurrentValue =
+				    SELECTEDMEASURE ()
+				
+				VAR CalendarSelection =
+				    SELECTEDVALUE (
+				        CalendarType[CalendarType],
+				        "Fiscal"
+				    )
+				
+				VAR PriorFiscalDays =
+				    SELECTCOLUMNS (
+				        VALUES (
+				            'dim_date'[fiscal_year_week_day_integer]
+				        ),
+				        "PriorDayKey",
+				        'dim_date'[fiscal_year_week_day_integer] - 1000
+				    )
+				
+				VAR PriorRetailDays =
+				    SELECTCOLUMNS (
+				        FILTER (
+				            VALUES (
+				                'dim_date'[retail_year_week_day_integer]
+				            ),
+				            NOT ISBLANK (
+				                'dim_date'[retail_year_week_day_integer]
+				            )
+				        ),
+				        "PriorDayKey",
+				        'dim_date'[retail_year_week_day_integer] - 1000
+				    )
+				
+				VAR PriorValue =
+				    IF (
+				        CalendarSelection = "Retail",
+				        CALCULATE (
+				            SELECTEDMEASURE (),
+				            REMOVEFILTERS ( 'dim_date' ),
+				            TREATAS (
+				                PriorRetailDays,
+				                'dim_date'[retail_year_week_day_integer]
+				            )
+				        ),
+				        CALCULATE (
+				            SELECTEDMEASURE (),
+				            REMOVEFILTERS ( 'dim_date' ),
+				            TREATAS (
+				                PriorFiscalDays,
+				                'dim_date'[fiscal_year_week_day_integer]
+				            )
+				        )
+				    )
+				
+				RETURN
+				    DIVIDE (
+				        CurrentValue - PriorValue,
+				        ABS ( PriorValue )
+				    )
+			ordinal: 2
+
+	column Comparison
+		dataType: string
+		lineageTag: 80a21024-c4d5-4c29-ace2-606ff572415a
+		sourceColumn: Name
+

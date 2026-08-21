@@ -1,0 +1,17 @@
+table CalendarType
+	lineageTag: cc3668fd-ce2d-4671-86dc-278bccd7a5a0
+
+	calculationGroup
+		precedence: 10
+
+		calculationItem Fiscal = SELECTEDMEASURE ()
+			ordinal: 0
+
+		calculationItem Retail = SELECTEDMEASURE ()
+			ordinal: 1
+
+	column CalendarType
+		dataType: string
+		lineageTag: 02566c4c-3e37-44e6-9cea-b593d55a3851
+		sourceColumn: Name
+

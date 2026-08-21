@@ -1,0 +1,232 @@
+table MeasureTable
+	lineageTag: d25bf161-6d6a-4862-a440-5d864e175b7b
+
+	measure TotalSales =
+			SUM (
+			    'v_fact_daily_product_reporting'[sales]
+			)
+		formatString: $#,##0;($#,##0);-
+		displayFolder: DailySales\Base
+		lineageTag: 225a528f-d11a-4ccd-96c2-e1fb93def3f3
+
+	measure TotalCOGS =
+			SUM (
+			    'v_fact_daily_product_reporting'[cost_of_goods_sold]
+			)
+		formatString: $#,##0;($#,##0);-
+		displayFolder: DailySales\Base
+		lineageTag: 2bf97aff-21d0-48b0-a844-e126bc23c730
+
+	measure TotalGrossMargin = [TotalSales] - [TotalCOGS]
+		formatString: $#,##0;($#,##0);-
+		displayFolder: DailySales\Base
+		lineageTag: 9ac43fb3-7e36-4e0c-9e5a-63e3e8d324cf
+
+	measure TotalGrossMarginPct =
+			DIVIDE (
+			    [TotalGrossMargin],
+			    [TotalSales]
+			)
+		formatString: 0.0%;(0.0%);-
+		displayFolder: DailySales\Base
+		lineageTag: 35ad96ec-fb37-4de1-a221-8a82ca13aa47
+
+	measure ProductSales = [TotalSales]
+		formatString: $#,##0;($#,##0);-
+		displayFolder: DailySales\Product
+		lineageTag: cb54d636-42a2-48b6-92a4-311e51929e15
+
+	measure ProductCOGS = [TotalCOGS]
+		formatString: $#,##0;($#,##0);-
+		displayFolder: DailySales\Product
+		lineageTag: 291cc46a-3bbf-4036-bc96-ac06083384cf
+
+	measure ProductGrossMargin = [TotalGrossMargin]
+		formatString: $#,##0;($#,##0);-
+		displayFolder: DailySales\Product
+		lineageTag: 9a5e4c33-9d67-467f-9c61-24fcc2230380
+
+	measure ProductGrossMarginPct = [TotalGrossMarginPct]
+		formatString: 0.0%;(0.0%);-
+		displayFolder: DailySales\Product
+		lineageTag: b390bf6c-fecc-438e-a3ec-0fb0210b49bd
+
+	measure SalesReconciliation = ```
+			[StoreSales] - [ProductSales]
+			
+			```
+		formatString: $#,##0.00;($#,##0.00);
+		displayFolder: DataQuality
+		lineageTag: 22893244-2682-4349-91d7-46d012ca4217
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure COGSReconciliation = [StoreCOGS] - [ProductCOGS]
+		formatString: $#,##0.00;($#,##0.00);
+		displayFolder: DataQuality
+		lineageTag: b8955b81-e9b5-4f98-bf20-8d20f588d89b
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure StoreSales = ```
+			SUM ( 'snap_daily_store'[sales] )
+			
+			```
+		formatString: $#,##0;($#,##0);-
+		displayFolder: StoreMetrics
+		lineageTag: 55e8774f-0343-4693-9e1b-28b5792ab044
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure StoreCOGS = SUM ( 'snap_daily_store'[cost_of_goods_sold] )
+		formatString: $#,##0;($#,##0);-
+		displayFolder: StoreMetrics
+		lineageTag: c2e13844-50a5-4991-b2c2-4575d06169ad
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure StoreGrossMargin = ```
+			[StoreSales] - [StoreCOGS]
+			
+			```
+		formatString: $#,##0;($#,##0);-
+		displayFolder: StoreMetrics
+		lineageTag: dc6552c8-31dd-46d0-9e02-cbd24b4a0c04
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure StoreGrossMarginPct = ```
+			DIVIDE (
+			    [StoreGrossMargin],
+			    [StoreSales]
+			)
+			
+			```
+		formatString: 0.0%;(0.0%);-
+		displayFolder: StoreMetrics
+		lineageTag: eaeb41bf-81a0-4978-a15b-54a6e67cef31
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure StoreTransactions = ```
+			SUM ( 'snap_daily_store'[transactions] )
+			
+			```
+		formatString: #,##0;(#,##0);-
+		displayFolder: StoreMetrics
+		lineageTag: a4586a3d-21c2-492a-bd89-c7762260f404
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure StoreUnitsSold = ```
+			SUM ( 'snap_daily_store'[units_sold] )
+			
+			```
+		formatString: #,##0.00;(#,##0.00);-
+		displayFolder: StoreMetrics
+		lineageTag: 3159af9c-7492-4494-a2bf-be0881e7963f
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure StoreDiscounts = ```
+			SUM ( 'snap_daily_store'[discounts] )
+			
+			```
+		formatString: $#,##0;($#,##0);-
+		displayFolder: StoreMetrics
+		lineageTag: 4b0cfec1-5189-4cc3-b47f-d50fcef755a8
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure StoreMemberSales = ```
+			SUM ( 'snap_daily_store'[member_sales] )
+			 
+			```
+		formatString: $#,##0;($#,##0);-
+		displayFolder: StoreMetrics\Member
+		lineageTag: f7a2c99e-c0b7-4dc6-b5a9-63b80e52fecf
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure StoreNonMemberSales = ```
+			SUM ( 'snap_daily_store'[non_member_sales] )
+			
+			```
+		formatString: $#,##0;($#,##0);-
+		displayFolder: StoreMetrics\Member
+		lineageTag: 79e2257e-e25e-49d9-a6d2-c2dcef66bddf
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure StoreMemberSalesPct = ```
+			DIVIDE (
+			    [StoreMemberSales],
+			    [StoreSales]
+			)
+			
+			```
+		formatString: 0.0%;(0.0%);-
+		displayFolder: StoreMetrics\Member
+		lineageTag: 4ae23c2d-86af-4413-9bed-f7ecfba727d3
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+
+	measure ProductSalesDeltaPct =
+			CALCULATE (
+			    [ProductSales],
+			    TREATAS ( { "DeltaPct" }, 'Comparison'[Comparison] )
+			)
+		formatString: 0.0%;(0.0%);-
+		displayFolder: DailySales\Product\Variance
+		lineageTag: 19241e28-37f0-4696-83d1-40c124910001
+
+	measure ProductGrossMarginDeltaPct =
+			CALCULATE (
+			    [ProductGrossMargin],
+			    TREATAS ( { "DeltaPct" }, 'Comparison'[Comparison] )
+			)
+		formatString: 0.0%;(0.0%);-
+		displayFolder: DailySales\Product\Variance
+		lineageTag: 19241e28-37f0-4696-83d1-40c124910002
+
+	measure StoreSalesDeltaPct =
+			CALCULATE (
+			    [StoreSales],
+			    TREATAS ( { "DeltaPct" }, 'Comparison'[Comparison] )
+			)
+		formatString: 0.0%;(0.0%);-
+		displayFolder: StoreMetrics\Variance
+		lineageTag: 19241e28-37f0-4696-83d1-40c124910003
+
+	measure StoreGrossMarginDeltaPct =
+			CALCULATE (
+			    [StoreGrossMargin],
+			    TREATAS ( { "DeltaPct" }, 'Comparison'[Comparison] )
+			)
+		formatString: 0.0%;(0.0%);-
+		displayFolder: StoreMetrics\Variance
+		lineageTag: 19241e28-37f0-4696-83d1-40c124910004
+
+	column Placeholder
+		lineageTag: e7b697bb-8faf-461f-8aad-35138c12b1b8
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Placeholder]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition MeasureTable = calculated
+		mode: import
+		source =
+				
+				DATATABLE (
+				    "Placeholder",
+				    STRING,
+				    {
+				        { "Measures" }
+				    }
+				)
+
+	annotation PBI_Id = 374d01ebbaac4e9685862e8842f93090
+

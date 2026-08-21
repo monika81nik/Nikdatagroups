@@ -1,0 +1,177 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 3475.199951171875,
+        "y": 267.20001220703125
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 0,
+            "y": 1013.3147147201094
+          },
+          "nodeIndex": "dim_company",
+          "nodeLineageTag": "f37ea33e-2e5d-4caa-b427-a63b5d8edd88",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 852.36163941535983,
+            "y": 861.509765625
+          },
+          "nodeIndex": "dim_date",
+          "nodeLineageTag": "4692b44b-9286-4a29-9469-2eccba6c4eb6",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 138.36163941536006,
+            "y": 1217.509765625
+          },
+          "nodeIndex": "v_dim_store",
+          "nodeLineageTag": "5fc200e8-876c-41b2-a5a8-8d7618ad180d",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1086.3616394153598,
+            "y": 931.57473648877294
+          },
+          "nodeIndex": "fiscal_same_store_schedule",
+          "nodeLineageTag": "4255fb1a-66af-4721-a003-a625a0232be3",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1370.3616394153598,
+            "y": 931.57473648877294
+          },
+          "nodeIndex": "retail_same_store_schedule",
+          "nodeLineageTag": "10c89218-48b5-4bd3-9d44-394c102d6669",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2456.3616394153596,
+            "y": 1112.509765625
+          },
+          "nodeIndex": "CalendarType",
+          "nodeLineageTag": "cc3668fd-ce2d-4671-86dc-278bccd7a5a0",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2740.3616394153596,
+            "y": 1100.009765625
+          },
+          "nodeIndex": "TimePeriod",
+          "nodeLineageTag": "92c897cb-4048-4780-be28-30b277ffe915",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3024.3616394153596,
+            "y": 1081.259765625
+          },
+          "nodeIndex": "Comparison",
+          "nodeLineageTag": "ef6f1977-f0eb-41c6-9eae-fd275adaa863",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3308.3616394153596,
+            "y": 1053.134765625
+          },
+          "nodeIndex": "StoreBasis",
+          "nodeLineageTag": "13597ba0-f8a5-42f3-9cdd-9557c9f11161",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3592.3616394153596,
+            "y": 914.947265625
+          },
+          "nodeIndex": "v_fact_daily_product_reporting",
+          "nodeLineageTag": "467ef032-b1b9-46e1-a23a-c9f82d11a91e",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3876.3616394153596,
+            "y": 662.361328125
+          },
+          "nodeIndex": "MeasureTable",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 4160.36163941536,
+            "y": 498.361328125
+          },
+          "nodeIndex": "snap_daily_store",
+          "nodeLineageTag": "7c957b55-5605-4460-84a7-6732eab39a1e",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

@@ -1,0 +1,23 @@
+relationship ccc7458c-e07e-96e9-ccbe-a7a07989c6f6
+	fromColumn: v_fact_daily_product_reporting.legal_entity
+	toColumn: dim_company.legal_entity
+
+relationship bf702e63-738a-7093-5df6-814c2ef33132
+	fromColumn: v_fact_daily_product_reporting.date
+	toColumn: dim_date.date
+
+relationship 7d24bc4b-c01c-8aa4-2742-c151d9d4894a
+	fromColumn: v_fact_daily_product_reporting.store_number
+	toColumn: v_dim_store.store_number
+
+relationship e5bee518-860f-3b3d-0813-742a5a34b641
+	fromColumn: snap_daily_store.legal_entity
+	toColumn: dim_company.legal_entity
+
+relationship 691a9088-eb22-f057-050b-7c1364e80bb0
+	fromColumn: snap_daily_store.store_number
+	toColumn: v_dim_store.store_number
+
+relationship 87d64fe6-8adf-48e4-cd2a-18ef2d764cb3
+	fromColumn: snap_daily_store.date
+	toColumn: dim_date.date
